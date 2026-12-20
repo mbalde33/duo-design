@@ -164,16 +164,99 @@ const CREATIONS = [
   { o: "mug", t: "Mamie d'amour", f: "manuscrite", cat: "objets", c: { encre: "#17130e" }, texte: "Le cadeau qui fait plaisir tous les matins." },
   { o: "plaque", t: "Bienvenue", f: "manuscrite", cat: "evenements", texte: "Panneau de bienvenue, plan de table, décoration de fête." }
 ];
-const CATS = { tout: "Tout", gravure: "Gravure", textile: "Textile", objets: "Objets", evenements: "Événements" };
+const PHOTOS = [
+  {"f": "flute-michel", "t": "Flûte gravée au prénom", "c": "gravure", "p": "Flûte gravée", "x": "Gravure laser"},
+  {"f": "gravure-collection", "t": "Créations gravées au laser", "c": "gravure", "p": "Objet gravé au laser", "x": "Gravure laser"},
+  {"f": "flute-logo", "t": "Flûte gravée avec logo", "c": "gravure", "p": "Flûte gravée", "x": "Gravure laser"},
+  {"f": "flutes-luxe", "t": "Flûtes personnalisées de luxe", "c": "evenements", "p": "Flûtes personnalisées", "x": "Gravure laser"},
+  {"f": "verres-mariage", "t": "Verres de mariage gravés", "c": "evenements", "p": "Verres gravés pour mariage", "x": "Gravure laser"},
+  {"f": "plaques-alu", "t": "Plaques en aluminium gravées", "c": "gravure", "p": "Plaque aluminium gravée", "x": "Gravure laser"},
+  {"f": "cartes-bois", "t": "Cartes de visite en bois", "c": "gravure", "p": "Cartes de visite en bois", "x": "Gravure laser"},
+  {"f": "cartes-matieres", "t": "Cartes de visite bois, métal, plexi", "c": "gravure", "p": "Cartes de visite gravées", "x": "Gravure laser"},
+  {"f": "carte-decoupe", "t": "Carte de visite découpée", "c": "gravure", "p": "Cartes de visite en bois", "x": "Gravure laser"},
+  {"f": "medailles-cles", "t": "Médailles et porte-clés gravés", "c": "gravure", "p": "Médaille pour animal", "x": "Gravure laser"},
+  {"f": "presentoir-marche", "t": "Présentoir en bois sur mesure", "c": "gravure", "p": "Présentoir en bois", "x": "Gravure laser"},
+  {"f": "presentoir-bijoux", "t": "Présentoir à bijoux gravé", "c": "gravure", "p": "Présentoir en bois", "x": "Gravure laser"},
+  {"f": "boules-prenoms", "t": "Boules de Noël aux prénoms", "c": "evenements", "p": "Boules de Noël personnalisées", "x": "Gravure laser"},
+  {"f": "boule-duodesign", "t": "Boule de Noël découpée", "c": "evenements", "p": "Boules de Noël personnalisées", "x": "Gravure laser"},
+  {"f": "boules-sapin", "t": "Décorations de sapin personnalisées", "c": "evenements", "p": "Boules de Noël personnalisées", "x": "Gravure laser"},
+  {"f": "papeterie", "t": "Papeterie et faire-part", "c": "evenements", "p": "Faire-part et papeterie", "x": "Conseillez-moi"},
+  {"f": "planche-vache", "t": "Planche en bois gravée", "c": "planches", "p": "Planche à découper gravée", "x": "Gravure laser"},
+  {"f": "planches-gravees", "t": "Planches à découper gravées", "c": "planches", "p": "Planche à découper gravée", "x": "Gravure laser"},
+  {"f": "planche-parrain", "t": "Planche « Parrain » gravée", "c": "planches", "p": "Planche à découper gravée", "x": "Gravure laser"},
+  {"f": "planches-photo", "t": "Planches en verre avec vos photos", "c": "planches", "p": "Planche en verre personnalisée", "x": "Sublimation"},
+  {"f": "planche-street", "t": "Planche en verre street art", "c": "planches", "p": "Planche en verre personnalisée", "x": "Sublimation"},
+  {"f": "planche-lac", "t": "Planche en verre paysage", "c": "planches", "p": "Planche en verre personnalisée", "x": "Sublimation"},
+  {"f": "planche-plage", "t": "Planche en verre photo", "c": "planches", "p": "Planche en verre personnalisée", "x": "Sublimation"},
+  {"f": "planche-graffiti", "t": "Planche en verre graffiti", "c": "planches", "p": "Planche en verre personnalisée", "x": "Sublimation"},
+  {"f": "sublimation", "t": "Gourdes, mugs et cadeaux", "c": "sublimation", "p": "Gourde ou mug personnalisé", "x": "Sublimation"},
+  {"f": "gourdes", "t": "Gourdes personnalisables", "c": "sublimation", "p": "Gourde personnalisée", "x": "Sublimation"},
+  {"f": "mug-girafe", "t": "Mug humoristique", "c": "sublimation", "p": "Mug personnalisé", "x": "Sublimation"},
+  {"f": "mug-canard", "t": "Mug « Gaz »", "c": "sublimation", "p": "Mug personnalisé", "x": "Sublimation"},
+  {"f": "mug-retraite", "t": "Mug spécial retraite", "c": "sublimation", "p": "Mug personnalisé", "x": "Sublimation"},
+  {"f": "presse-mug", "t": "Mugs et gobelets au logo", "c": "sublimation", "p": "Mugs avec logo", "x": "Sublimation"},
+  {"f": "objets-cadeaux", "t": "Tote bag, peluche, coussin, casquette", "c": "sublimation", "p": "Objets personnalisés", "x": "Conseillez-moi"},
+  {"f": "transat", "t": "Transat avec votre photo", "c": "sublimation", "p": "Transat personnalisé", "x": "Sublimation"},
+  {"f": "dtf-lion", "t": "Impression DTF haute couleur", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "dtf-imprimante", "t": "Transferts DTF prêts à presser", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-princess", "t": "T-shirt enfant « Princess »", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-perso", "t": "Votre t-shirt personnalisé", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-lion", "t": "T-shirts lion couronné", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-poing", "t": "T-shirts poing coloré", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-battement", "t": "T-shirts « battement de cœur »", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-gramophone", "t": "T-shirt gramophone", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirts-art", "t": "T-shirts illustrés", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-photo", "t": "T-shirt avec photo", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "adn-suisse", "t": "T-shirt « C'est dans mon ADN »", "c": "textile", "p": "T-shirt ADN drapeau", "x": "Impression DTF"},
+  {"f": "adn-senegal", "t": "T-shirt ADN Sénégal", "c": "textile", "p": "T-shirt ADN drapeau", "x": "Impression DTF"},
+  {"f": "adn-haiti", "t": "T-shirt ADN Haïti", "c": "textile", "p": "T-shirt ADN drapeau", "x": "Impression DTF"},
+  {"f": "adn-italie", "t": "T-shirt ADN Italie", "c": "textile", "p": "T-shirt ADN drapeau", "x": "Impression DTF"},
+  {"f": "adn-venezuela", "t": "T-shirt ADN Venezuela", "c": "textile", "p": "T-shirt ADN drapeau", "x": "Impression DTF"},
+  {"f": "tshirt-logo-or", "t": "T-shirt logo doré", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "tshirt-logo-couleur", "t": "T-shirt logo coloré", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "rasclaat-noir", "t": "T-shirt Rasclaat 876", "c": "textile", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "debardeur-camo", "t": "Débardeur camouflage imprimé", "c": "textile", "p": "Débardeur imprimé", "x": "Impression DTF"},
+  {"f": "sweat-rasclaat", "t": "Sweat à capuche imprimé", "c": "textile", "p": "Sweat imprimé", "x": "Impression DTF"},
+  {"f": "sweat-standout", "t": "Sweat « Stand out »", "c": "textile", "p": "Sweat imprimé", "x": "Impression DTF"},
+  {"f": "sweat-boutique", "t": "Sweat illustré", "c": "textile", "p": "Sweat imprimé", "x": "Impression DTF"},
+  {"f": "sweat-couronne", "t": "Sweat brodé Duo Design", "c": "textile", "p": "Sweat avec logo", "x": "Impression DTF"},
+  {"f": "veste-lion", "t": "Veste lion couronné", "c": "textile", "p": "Veste imprimée", "x": "Impression DTF"},
+  {"f": "veste-enfant", "t": "Veste illustrée", "c": "textile", "p": "Veste imprimée", "x": "Impression DTF"},
+  {"f": "tote-christine", "t": "Tote bag au prénom", "c": "textile", "p": "Tote bag personnalisé", "x": "Impression DTF"},
+  {"f": "tote-lion", "t": "Tote bag illustré", "c": "textile", "p": "Tote bag personnalisé", "x": "Impression DTF"},
+  {"f": "tote-bresil", "t": "Tote bag drapeau", "c": "textile", "p": "Tote bag personnalisé", "x": "Impression DTF"},
+  {"f": "tote-dame", "t": "Tote bag élégant", "c": "textile", "p": "Tote bag personnalisé", "x": "Impression DTF"},
+  {"f": "polo-noir", "t": "Polo confection maison", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "polo-bordeaux", "t": "Polo bordeaux", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "polo-rouge", "t": "Polo rouge et marine", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "polo-jaune", "t": "Polo jaune et marine", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "polo-violet", "t": "Polo violet", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "polo-jean", "t": "Polo et jean marqué", "c": "textile", "p": "Polo personnalisé", "x": "Conseillez-moi"},
+  {"f": "jeans", "t": "Jeans gravés au laser", "c": "textile", "p": "Jean gravé au laser", "x": "Gravure laser"},
+  {"f": "jeans-atelier", "t": "Jeans en confection artisanale", "c": "textile", "p": "Jean personnalisé", "x": "Conseillez-moi"},
+  {"f": "atelier", "t": "L'atelier Duo Design", "c": "atelier", "p": "Création sur mesure", "x": "Conseillez-moi"},
+  {"f": "atelier-tout", "t": "Toutes nos techniques", "c": "atelier", "p": "Création sur mesure", "x": "Conseillez-moi"},
+  {"f": "presse-chaleur", "t": "Presse à chaud en action", "c": "atelier", "p": "T-shirt imprimé", "x": "Impression DTF"},
+  {"f": "boutique", "t": "Pour particuliers, événements, entreprises", "c": "atelier", "p": "Création sur mesure", "x": "Conseillez-moi"},
+  {"f": "vitrine", "t": "Stickers et signalétique de vitrine", "c": "atelier", "p": "Stickers vitrine", "x": "Conseillez-moi"},
+  {"f": "vinyle", "t": "Découpe vinyle", "c": "atelier", "p": "Stickers et flex", "x": "Conseillez-moi"},
+  {"f": "decoupe-tissu", "t": "Découpe laser du tissu", "c": "atelier", "p": "Confection sur mesure", "x": "Gravure laser"},
+  {"f": "couture-mesure", "t": "Confection sur mesure", "c": "atelier", "p": "Confection sur mesure", "x": "Conseillez-moi"},
+  {"f": "couture", "t": "Couture à l'atelier", "c": "atelier", "p": "Confection sur mesure", "x": "Conseillez-moi"},
+  {"f": "univers", "t": "Notre univers", "c": "atelier", "p": "Création sur mesure", "x": "Conseillez-moi"},
+  {"f": "services", "t": "Tous nos services", "c": "atelier", "p": "Création sur mesure", "x": "Conseillez-moi"}
+];
+const CATS = { tout: "Tout", gravure: "Gravure laser", textile: "Textile & DTF", sublimation: "Sublimation", planches: "Planches", evenements: "Événements & Noël", atelier: "L'atelier" };
+const PAR_PAGE = 12;
 
 const TECH = [
-  { titre: "Gravure laser", bg: "#e3f3e1", texte: "Un marquage net, précis et indélébile sur bois, verre, ardoise, plexiglas et bien d'autres supports.", tags: ["Bois", "Verre", "Ardoise", "Plexiglas"],
+  { titre: "Gravure laser", img: "gravure-collection", bg: "#e3f3e1", texte: "Un marquage net, précis et indélébile sur bois, verre, ardoise, plexiglas et bien d'autres supports.", tags: ["Bois", "Verre", "Ardoise", "Plexiglas"],
     ico: '<path d="M18 6h12v10l-4 6h-4l-4-6z"/><path d="M24 22v6"/><path d="M24 31l-3 5M24 31l3 5M24 31v6"/><rect x="6" y="38" width="36" height="5" rx="1.5"/>' },
-  { titre: "Impression DTF", bg: "#f2faf1", texte: "Des couleurs éclatantes qui tiennent au lavage, pour t-shirts, sweats, sacs et textiles.", tags: ["T-shirts", "Sweats", "Tote bags", "Tabliers"],
+  { titre: "Impression DTF", img: "dtf-lion", bg: "#f2faf1", texte: "Des couleurs éclatantes qui tiennent au lavage, pour t-shirts, sweats, sacs et textiles.", tags: ["T-shirts", "Sweats", "Tote bags", "Tabliers"],
     ico: '<path d="M17 6l-9 5-4 10 6 3 3-5v23h22V19l3 5 6-3-4-10-9-5c-1 3-4 5-7 5s-6-2-7-5z"/><circle cx="24" cy="27" r="5"/>' },
-  { titre: "Sublimation", bg: "#d6ecd2", texte: "Vos photos et motifs intégrés dans la matière : mugs, gourdes, coussins, porte-clés…", tags: ["Mugs", "Gourdes", "Coussins", "Accessoires"],
+  { titre: "Sublimation", img: "sublimation", bg: "#d6ecd2", texte: "Vos photos et motifs intégrés dans la matière : mugs, gourdes, coussins, porte-clés…", tags: ["Mugs", "Gourdes", "Coussins", "Accessoires"],
     ico: '<path d="M8 16h26v18a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M34 20h3a5 5 0 0 1 0 10h-3"/><path d="M15 4c-2 3 2 5 0 8M22 4c-2 3 2 5 0 8M29 4c-2 3 2 5 0 8"/>' },
-  { titre: "Sur mesure", bg: "#ffffff", texte: "Une idée qui ne rentre dans aucune case ? On l'imagine avec vous, de A à Z.", tags: ["Décoration", "Événements", "Cadeaux", "Idées folles"],
+  { titre: "Sur mesure", img: "couture-mesure", bg: "#ffffff", texte: "Une idée qui ne rentre dans aucune case ? On l'imagine avec vous, de A à Z.", tags: ["Décoration", "Événements", "Cadeaux", "Idées folles"],
     ico: '<path d="M24 4l4.5 11.5L40 20l-11.5 4.5L24 36l-4.5-11.5L8 20l11.5-4.5z"/><path d="M38 34l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>' }
 ];
 
@@ -310,6 +393,7 @@ function initEssai() {
 function techniques() {
   $("#techGrid").innerHTML = TECH.map(t => `
     <article class="tcard rv" style="--bg:${t.bg}">
+      <img class="tcard__img" src="assets/galerie/${t.img}.webp" alt="${t.titre}" loading="lazy">
       <div class="tcard__ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${t.ico}</svg></div>
       <h3>${t.titre}</h3><p>${t.texte}</p>
       <ul class="tags">${t.tags.map(x => `<li>${x}</li>`).join("")}</ul>
@@ -317,29 +401,51 @@ function techniques() {
 }
 
 function galerie() {
-  $("#filters").innerHTML = Object.entries(CATS).map(([k, v], i) => `<button type="button" role="tab" data-f="${k}" aria-selected="${i === 0}">${v}</button>`).join("");
-  $("#grid").innerHTML = CREATIONS.map((c, i) => {
-    const o = OBJETS[c.o];
-    return `<button type="button" class="card rv" data-cat="${c.cat}" data-i="${i}" aria-label="Demander un devis : ${esc(o.nom)} « ${esc(c.t)} »">
-      <div class="card__pic" style="--bg:${o.fond}">${o.svg(c.t, c.f, c.c)}</div>
-      <div class="card__body"><h3>${esc(o.nom)}</h3><p>${esc(c.texte)}</p><span class="card__cta">Je veux la même →</span></div>
-    </button>`;
-  }).join("");
-  $("#produits").innerHTML = [...new Set(Object.values(OBJETS).map(o => o.nom))].map(n => `<option value="${n}">`).join("");
-
+  const grille = $("#grid"), plus = $("#more");
+  let filtre = "tout", montres = PAR_PAGE;
+  const compte = k => k === "tout" ? PHOTOS.length : PHOTOS.filter(p => p.c === k).length;
+  $("#filters").innerHTML = Object.entries(CATS).map(([k, v], i) => `<button type="button" role="tab" data-f="${k}" aria-selected="${i === 0}">${v} <small>${compte(k)}</small></button>`).join("");
+  const rendre = () => {
+    const liste = PHOTOS.map((p, i) => ({ ...p, i })).filter(p => filtre === "tout" || p.c === filtre);
+    grille.innerHTML = liste.slice(0, montres).map(p => `
+      <button type="button" class="ph on" data-i="${p.i}" aria-label="Voir : ${esc(p.t)}">
+        <img src="assets/galerie/${p.f}.webp" alt="${esc(p.t)}" loading="lazy">
+        <span class="ph__cap"><b>${esc(p.t)}</b><small>${esc(CATS[p.c])}</small></span>
+      </button>`).join("");
+    plus.hidden = liste.length <= montres;
+    plus.textContent = `Voir plus de réalisations (${liste.length - montres})`;
+  };
+  $("#produits").innerHTML = [...new Set(PHOTOS.map(p => p.p).concat(Object.values(OBJETS).map(o => o.nom)))].map(n => `<option value="${esc(n)}">`).join("");
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     $$("#filters button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    $$("#grid .card").forEach(card => {
-      const ok = b.dataset.f === "tout" || card.dataset.cat === b.dataset.f;
-      card.hidden = !ok; if (ok) card.classList.add("on");
-    });
+    filtre = b.dataset.f; montres = PAR_PAGE; rendre();
   });
-  $("#grid").addEventListener("click", e => {
-    const card = e.target.closest(".card"); if (!card) return;
-    const c = CREATIONS[card.dataset.i], o = OBJETS[c.o];
-    preremplir(o.nom, "", `Modèle comme « ${c.t} » vu sur le site.`, o.tech);
+  plus.addEventListener("click", () => { montres += PAR_PAGE; rendre(); });
+
+  // Grande image
+  const box = $("#lightbox"); let cur = 0, vue = [];
+  const montrer = i => {
+    cur = i; const p = PHOTOS[vue[cur]];
+    $("#lbImg").src = `assets/galerie/${p.f}.webp`; $("#lbImg").alt = p.t;
+    $("#lbTitre").textContent = p.t; $("#lbCat").textContent = `${CATS[p.c]} · ${p.x}`;
+  };
+  grille.addEventListener("click", e => {
+    const c = e.target.closest(".ph"); if (!c) return;
+    vue = PHOTOS.map((p, i) => i).filter(i => filtre === "tout" || PHOTOS[i].c === filtre);
+    montrer(vue.indexOf(+c.dataset.i));
+    box.showModal ? box.showModal() : box.setAttribute("open", "");
   });
+  $("#lbPrev").addEventListener("click", () => montrer((cur - 1 + vue.length) % vue.length));
+  $("#lbNext").addEventListener("click", () => montrer((cur + 1) % vue.length));
+  $("#lbClose").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("#lbPrev").click(); if (e.key === "ArrowRight") $("#lbNext").click(); });
+  $("#lbOrder").addEventListener("click", () => {
+    const p = PHOTOS[vue[cur]]; box.close();
+    preremplir(p.p, "", `Je voudrais un modèle comme « ${p.t} » vu sur le site.`, p.x);
+  });
+  rendre();
 }
 
 function occasions() {
