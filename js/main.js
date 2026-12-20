@@ -1,0 +1,511 @@
+/* ==========================================================
+   DUO DESIGN – Script principal
+   ➜ Remplissez le bloc CONFIG avec vos vraies coordonnées.
+   ========================================================== */
+const CONFIG = {
+  whatsapp: "41000000000",            // format international sans "+" ni espaces, ex. 41791234567
+  telephoneAffiche: "+41 00 000 00 00",
+  email: "DuoDesign775@gmail.com",
+  instagram: "https://www.instagram.com/duodesign",
+  instagramAffiche: "@duodesign",
+  responsable: "Responsable légal : à compléter"
+};
+
+{
+/* ---------- Outils ---------- */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = (t) => String(t).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const wa = (msg = "") => `https://wa.me/${CONFIG.whatsapp}${msg ? "?text=" + encodeURIComponent(msg) : ""}`;
+
+/* ---------- Polices de l'aperçu ---------- */
+const FONTS = {
+  manuscrite: { label: "Manuscrite", family: "Caveat, cursive", weight: 700, style: "normal", k: 0.46 },
+  moderne: { label: "Moderne", family: "'Archivo Black', 'Arial Black', sans-serif", weight: 400, style: "normal", k: 0.72 },
+  elegante: { label: "Élégante", family: "'Playfair Display', Georgia, serif", weight: 600, style: "italic", k: 0.5 }
+};
+
+/* Texte SVG qui se réduit tout seul pour tenir dans la largeur max */
+function txt(t, font, x, y, max, base, fill, extra = "") {
+  const f = FONTS[font];
+  const size = Math.min(base, max / Math.max(1, t.length * f.k));
+  return `<text x="${x}" y="${y}" data-max="${max}" text-anchor="middle" dominant-baseline="middle" font-family="${f.family}" font-weight="${f.weight}" font-style="${f.style}" font-size="${size.toFixed(1)}" fill="${fill}" ${extra}>${esc(t)}</text>`;
+}
+
+/* ---------- Dessins des objets (SVG) ---------- */
+const OBJETS = {
+  gourde: {
+    nom: "Gourde gravée", tech: "Gravure laser", fond: "#f6ecd2",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Gourde gravée « ${esc(t)} »">
+      <ellipse cx="200" cy="322" rx="70" ry="10" fill="rgba(23,19,14,.18)"/>
+      <rect x="170" y="14" width="60" height="44" rx="10" fill="#c98a4b" stroke="#17130e" stroke-width="4"/>
+      <rect x="176" y="20" width="10" height="32" rx="4" fill="#f2c08a"/>
+      <path d="M168 58h64v18c20 8 32 22 32 42v186a18 18 0 0 1-18 18h-92a18 18 0 0 1-18-18V118c0-20 12-34 32-42z" fill="${c.corps || "#1d1b19"}" stroke="#17130e" stroke-width="4"/>
+      <rect x="150" y="110" width="10" height="190" rx="5" fill="rgba(255,255,255,.12)"/>
+      ${txt(t, f, 0, 0, 170, 54, c.encre || "#e8c15c", `transform="translate(206 212) rotate(-90)"`)}
+    </svg>`
+  },
+  mug: {
+    nom: "Mug personnalisé", tech: "Sublimation", fond: "#efe2bd",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Mug personnalisé « ${esc(t)} »">
+      <ellipse cx="180" cy="300" rx="110" ry="12" fill="rgba(23,19,14,.18)"/>
+      <path d="M282 120h22a40 40 0 0 1 0 80h-22" fill="none" stroke="#17130e" stroke-width="22"/>
+      <path d="M282 120h22a40 40 0 0 1 0 80h-22" fill="none" stroke="${c.corps || "#ffffff"}" stroke-width="12"/>
+      <path d="M72 80h214v178a36 36 0 0 1-36 36H108a36 36 0 0 1-36-36z" fill="${c.corps || "#ffffff"}" stroke="#17130e" stroke-width="4"/>
+      <ellipse cx="179" cy="80" rx="107" ry="12" fill="#e9e3d6" stroke="#17130e" stroke-width="4"/>
+      <path d="M132 40c-8 12 8 16 0 28M180 34c-8 12 8 16 0 28M228 40c-8 12 8 16 0 28" stroke="rgba(23,19,14,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="120" cy="250" r="8" fill="#e8c766"/><circle cx="240" cy="128" r="6" fill="#d8b24a"/><path d="M110 128l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z" fill="#e8c766"/>
+      ${txt(t, f, 179, 192, 170, 58, c.encre || "#b8901f")}
+    </svg>`
+  },
+  medaille: {
+    nom: "Médaille pour animal", tech: "Gravure laser", fond: "#e9d49a",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Médaille gravée « ${esc(t)} »">
+      <circle cx="200" cy="44" r="24" fill="none" stroke="#9a9488" stroke-width="9"/>
+      <circle cx="200" cy="186" r="128" fill="#17130e"/>
+      <circle cx="200" cy="180" r="124" fill="${c.corps || "#e8b93d"}" stroke="#17130e" stroke-width="4"/>
+      <circle cx="200" cy="180" r="104" fill="none" stroke="rgba(23,19,14,.25)" stroke-width="3"/>
+      <circle cx="200" cy="72" r="10" fill="#fff" stroke="#17130e" stroke-width="4"/>
+      <g fill="rgba(23,19,14,.75)"><ellipse cx="200" cy="248" rx="15" ry="12"/><circle cx="180" cy="230" r="6"/><circle cx="193" cy="222" r="6"/><circle cx="207" cy="222" r="6"/><circle cx="220" cy="230" r="6"/></g>
+      ${txt(t, f, 200, 172, 190, 60, c.encre || "#3a2a0c")}
+    </svg>`
+  },
+  tshirt: {
+    nom: "T-shirt imprimé", tech: "Impression DTF", fond: "#fbf6ea",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="T-shirt imprimé « ${esc(t)} »">
+      <path d="M140 26l-74 38-48 78 56 30 24-40v188h204V132l24 40 56-30-48-78-74-38c-6 26-30 42-60 42s-54-16-60-42z" fill="${c.corps || "#ffffff"}" stroke="#17130e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M150 30c8 20 28 32 50 32s42-12 50-32" fill="none" stroke="#17130e" stroke-width="4"/>
+      <circle cx="200" cy="200" r="54" fill="${c.motif || "#e8c766"}" opacity=".9"/>
+      <path d="M200 168l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#b8901f"/>
+      ${txt(t, f, 200, 128, 170, 46, c.encre || "#17130e")}
+    </svg>`
+  },
+  plaque: {
+    nom: "Plaque en bois", tech: "Gravure laser", fond: "#efe2bd",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Plaque en bois gravée « ${esc(t)} »">
+      <defs><linearGradient id="bois" x1="0" x2="1"><stop offset="0" stop-color="#d79a5c"/><stop offset=".5" stop-color="#e8b47a"/><stop offset="1" stop-color="#c8864a"/></linearGradient></defs>
+      <ellipse cx="200" cy="292" rx="160" ry="12" fill="rgba(23,19,14,.18)"/>
+      <rect x="34" y="70" width="332" height="200" rx="20" fill="url(#bois)" stroke="#17130e" stroke-width="4"/>
+      <path d="M50 110c60-10 120 14 180 0s90-8 120 4M50 236c70 8 120-12 190 0s80 6 110-4M60 172c40-6 60 8 100 2" fill="none" stroke="rgba(110,60,20,.28)" stroke-width="3"/>
+      <circle cx="62" cy="96" r="6" fill="#6b4520"/><circle cx="338" cy="96" r="6" fill="#6b4520"/>
+      <path d="M120 238l40-34 26 20 30-26 64 40" fill="none" stroke="#5a3514" stroke-width="5" stroke-linejoin="round"/>
+      ${txt(t, f, 200, 162, 280, 64, c.encre || "#4a2a0d")}
+    </svg>`
+  },
+  ardoise: {
+    nom: "Ardoise gravée", tech: "Gravure laser", fond: "#f6ecd2",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Ardoise gravée « ${esc(t)} »">
+      <ellipse cx="200" cy="300" rx="150" ry="12" fill="rgba(23,19,14,.18)"/>
+      <path d="M58 52h284l18 18v206l-18 18H58l-18-18V70z" fill="#2f3337" stroke="#17130e" stroke-width="4"/>
+      <path d="M70 90c80 6 180-6 260 2M70 250c90-6 170 6 260-2" stroke="rgba(255,255,255,.08)" stroke-width="6" fill="none"/>
+      <path d="M200 236c-14-12-38-28-38-46 0-12 10-20 20-20 8 0 14 4 18 10 4-6 10-10 18-10 10 0 20 8 20 20 0 18-24 34-38 46z" fill="none" stroke="#e9e5dc" stroke-width="3"/>
+      ${txt(t, f, 200, 130, 260, 62, c.encre || "#f1ede4")}
+    </svg>`
+  },
+  boule: {
+    nom: "Boule de Noël", tech: "Gravure laser", fond: "#efe2bd",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Boule de Noël « ${esc(t)} »">
+      <path d="M200 6v30" stroke="#17130e" stroke-width="4"/>
+      <rect x="178" y="34" width="44" height="30" rx="6" fill="#e8b93d" stroke="#17130e" stroke-width="4"/>
+      <circle cx="200" cy="190" r="128" fill="${c.corps || "#b8901f"}" stroke="#17130e" stroke-width="4"/>
+      <path d="M86 150c70 26 158 26 228 0M84 234c72 26 160 26 232 0" stroke="rgba(255,255,255,.35)" stroke-width="6" fill="none"/>
+      <circle cx="150" cy="120" r="18" fill="rgba(255,255,255,.35)"/>
+      ${txt(t, f, 200, 194, 200, 56, c.encre || "#ffffff")}
+    </svg>`
+  },
+  porteCle: {
+    nom: "Porte-clés", tech: "Gravure ou sublimation", fond: "#fbf6ea",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Porte-clés « ${esc(t)} »">
+      <circle cx="120" cy="80" r="44" fill="none" stroke="#9a9488" stroke-width="10"/>
+      <path d="M150 112l26 26" stroke="#9a9488" stroke-width="10"/>
+      <rect x="150" y="130" width="210" height="130" rx="34" fill="${c.corps || "#e8c766"}" stroke="#17130e" stroke-width="4" transform="rotate(-8 255 195)"/>
+      <circle cx="180" cy="152" r="10" fill="#fff" stroke="#17130e" stroke-width="4"/>
+      ${txt(t, f, 0, 0, 160, 50, c.encre || "#17130e", `transform="translate(262 204) rotate(-8)"`)}
+    </svg>`
+  },
+  verre: {
+    nom: "Verre gravé", tech: "Gravure laser", fond: "#e9d49a",
+    svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Verre gravé « ${esc(t)} »">
+      <ellipse cx="200" cy="318" rx="80" ry="10" fill="rgba(23,19,14,.2)"/>
+      <path d="M118 20h164l-10 120a72 72 0 0 1-144 0z" fill="rgba(255,255,255,.55)" stroke="#17130e" stroke-width="4"/>
+      <path d="M130 96h140l-4 44a66 66 0 0 1-132 0z" fill="rgba(140,20,60,.55)"/>
+      <path d="M200 212v86M146 306h108" stroke="#17130e" stroke-width="8" stroke-linecap="round"/>
+      ${txt(t, f, 200, 62, 140, 40, c.encre || "#17130e")}
+    </svg>`
+  }
+};
+
+/* Couleurs du texte dans l'aperçu (null = couleur d'origine de l'objet) */
+const COULEURS = [
+  { nom: "Couleur d'origine", c: null, vue: "conic-gradient(#e8c15c 0 33%, #ffffff 0 66%, #17130e 0)" },
+  { nom: "Doré", c: "#d9a521" },
+  { nom: "Noir", c: "#17130e" },
+  { nom: "Blanc", c: "#ffffff" },
+  { nom: "Or rose", c: "#c98a7a" },
+  { nom: "Bronze", c: "#8c6a3f" },
+  { nom: "Argenté", c: "#b9bec4" }
+];
+
+/* Objets proposés dans l'aperçu */
+const ESSAI = ["gourde", "mug", "medaille", "tshirt", "plaque", "ardoise"];
+
+/* Créations affichées dans la galerie (catégories : gravure, textile, objets, evenements) */
+const CREATIONS = [
+  { o: "gourde", t: "Margaux", f: "manuscrite", cat: "gravure", texte: "Prénom ou logo gravé à vie sur une gourde isotherme." },
+  { o: "mug", t: "Super Papa", f: "moderne", cat: "objets", texte: "Photo, message ou dessin, résistant au lave-vaisselle." },
+  { o: "tshirt", t: "Team Léo", f: "moderne", cat: "textile", texte: "Vos couleurs et votre visuel en impression DTF." },
+  { o: "medaille", t: "Oslo", f: "elegante", cat: "gravure", texte: "Nom et numéro gravés pour retrouver votre compagnon." },
+  { o: "plaque", t: "Chez Nous", f: "elegante", cat: "gravure", texte: "Plaque de maison, panneau déco ou citation sur bois." },
+  { o: "ardoise", t: "Bon appétit", f: "manuscrite", cat: "gravure", texte: "Dessous de plat, menu ou déco en ardoise naturelle." },
+  { o: "boule", t: "Noël 2026", f: "manuscrite", cat: "evenements", texte: "Boules et décorations aux prénoms de toute la famille." },
+  { o: "verre", t: "Les mariés", f: "elegante", cat: "evenements", texte: "Verres, flûtes et souvenirs pour le grand jour." },
+  { o: "tshirt", t: "Votre logo", f: "moderne", cat: "textile", c: { corps: "#17130e", motif: "#d8b24a", encre: "#f3d77a" }, texte: "Tenues d'équipe et vêtements de travail à votre image." },
+  { o: "porteCle", t: "Mimi", f: "manuscrite", cat: "objets", texte: "Petit cadeau, grand effet : bois, métal ou couleur." },
+  { o: "mug", t: "Mamie d'amour", f: "manuscrite", cat: "objets", c: { encre: "#17130e" }, texte: "Le cadeau qui fait plaisir tous les matins." },
+  { o: "plaque", t: "Bienvenue", f: "manuscrite", cat: "evenements", texte: "Panneau de bienvenue, plan de table, décoration de fête." }
+];
+const CATS = { tout: "Tout", gravure: "Gravure", textile: "Textile", objets: "Objets", evenements: "Événements" };
+
+const TECH = [
+  { titre: "Gravure laser", bg: "#f6ecd2", texte: "Un marquage net, précis et indélébile sur bois, verre, ardoise, plexiglas et bien d'autres supports.", tags: ["Bois", "Verre", "Ardoise", "Plexiglas"],
+    ico: '<path d="M18 6h12v10l-4 6h-4l-4-6z"/><path d="M24 22v6"/><path d="M24 31l-3 5M24 31l3 5M24 31v6"/><rect x="6" y="38" width="36" height="5" rx="1.5"/>' },
+  { titre: "Impression DTF", bg: "#fbf6ea", texte: "Des couleurs éclatantes qui tiennent au lavage, pour t-shirts, sweats, sacs et textiles.", tags: ["T-shirts", "Sweats", "Tote bags", "Tabliers"],
+    ico: '<path d="M17 6l-9 5-4 10 6 3 3-5v23h22V19l3 5 6-3-4-10-9-5c-1 3-4 5-7 5s-6-2-7-5z"/><circle cx="24" cy="27" r="5"/>' },
+  { titre: "Sublimation", bg: "#efe2bd", texte: "Vos photos et motifs intégrés dans la matière : mugs, gourdes, coussins, porte-clés…", tags: ["Mugs", "Gourdes", "Coussins", "Accessoires"],
+    ico: '<path d="M8 16h26v18a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M34 20h3a5 5 0 0 1 0 10h-3"/><path d="M15 4c-2 3 2 5 0 8M22 4c-2 3 2 5 0 8M29 4c-2 3 2 5 0 8"/>' },
+  { titre: "Sur mesure", bg: "#ffffff", texte: "Une idée qui ne rentre dans aucune case ? On l'imagine avec vous, de A à Z.", tags: ["Décoration", "Événements", "Cadeaux", "Idées folles"],
+    ico: '<path d="M24 4l4.5 11.5L40 20l-11.5 4.5L24 36l-4.5-11.5L8 20l11.5-4.5z"/><path d="M38 34l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>' }
+];
+
+const OCCASIONS = [
+  { nom: "Anniversaire", txt: "Prénom, âge, date : le cadeau qu'on garde.", bg: "#fbf6ea", ico: '<path d="M8 22h32v18H8z"/><path d="M4 40h40"/><path d="M16 22v-6M24 22v-6M32 22v-6"/><path d="M16 12c-2-3 2-5 0-8M24 12c-2-3 2-5 0-8M32 12c-2-3 2-5 0-8"/>' },
+  { nom: "Mariage", txt: "Plan de table, panneaux, cadeaux invités.", bg: "#ffffff", ico: '<circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M26 6l4 6 4-6-4-3z"/>' },
+  { nom: "Noël", txt: "Boules gravées, mugs, cadeaux sous le sapin.", bg: "#f6ecd2", ico: '<path d="M24 4l12 16h-6l10 14H8l10-14h-6z"/><path d="M24 34v8"/>' },
+  { nom: "Naissance", txt: "Plaque de naissance, souvenirs, faire-part.", bg: "#f6ecd2", ico: '<circle cx="24" cy="18" r="10"/><path d="M10 44c2-10 8-14 14-14s12 4 14 14"/><circle cx="20" cy="17" r="1.5"/><circle cx="28" cy="17" r="1.5"/>' },
+  { nom: "Entreprise", txt: "Logo sur textile, goodies, cadeaux clients.", bg: "#fbf6ea", ico: '<rect x="6" y="16" width="36" height="26" rx="3"/><path d="M18 16v-6h12v6"/><path d="M6 28h36"/>' },
+  { nom: "Pour faire plaisir", txt: "Parce qu'il n'y a pas besoin de raison.", bg: "#ffffff", ico: '<path d="M24 40S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 22-18 22z"/>' }
+];
+
+const CHOIX = {
+  perso: { type: "checkbox", items: ["Prénom", "Photo", "Logo", "Texte", "Date", "Illustration"] },
+  style: { type: "checkbox", items: ["Moderne", "Élégant", "Chic", "Minimaliste", "Original", "Romantique", "Humoristique"] },
+  couleurs: { type: "checkbox", items: ["Tons naturels", "Pastel", "Couleurs vives", "Noir et blanc", "Doré", "Argenté"] },
+  finition: { type: "radio", items: ["Classique", "Brillante", "Mate", "Effet bois", "Effet métallisé"] }
+};
+
+const REMISES = [
+  { tag: "Quantité", bg: "#f6ecd2", txt: "Des tarifs préférentiels pour les commandes groupées ou les grandes quantités." },
+  { tag: "Pros", bg: "#efe2bd", txt: "Des conditions spéciales pour les entreprises, associations et revendeurs." },
+  { tag: "Promos", bg: "#e9d49a", txt: "Ponctuellement, des réductions et offres spéciales sur une sélection de créations." },
+  { tag: "Fidélité", bg: "#ffffff", txt: "Des avantages pour nos clients réguliers. Merci de revenir nous voir !" }
+];
+
+const FAQ = [
+  ["Peut-on commander une seule pièce ?", "Oui, bien sûr. Nous réalisons des pièces uniques comme des petites et moyennes séries, pour les particuliers comme pour les pros."],
+  ["Puis-je envoyer ma propre photo ou mon logo ?", "Oui. Envoyez-le en bonne qualité (photo nette, ou logo en PNG, SVG ou PDF). Si besoin, nous retravaillons le fichier."],
+  ["Est-ce que je vois le résultat avant la fabrication ?", "Toujours. Vous recevez une maquette à valider. Rien n'est fabriqué sans votre accord."],
+  ["Quels sont les délais ?", "En général quelques jours pour une pièce, selon le produit et la quantité. Pour une date précise (mariage, anniversaire, Noël), indiquez-la : on s'organise."],
+  ["Faut-il venir à l'atelier ?", "Non. Tout se fait à distance par WhatsApp ou e-mail. Vous récupérez votre commande à Aigle ou vous la recevez par la poste."],
+  ["L'impression sur textile tient-elle au lavage ?", "Oui. L'impression DTF est souple et résistante. Lavez le vêtement à l'envers, à 30 °C, et évitez le sèche-linge."],
+  ["Comment puis-je payer ?", "Par TWINT, par virement bancaire ou en espèces lors du retrait. Pour les commandes personnalisées, un acompte de 30 % est demandé à la validation ; le solde de 70 % est à régler avant l'expédition ou lors du retrait."],
+  ["Livrez-vous à l'étranger ?", "Oui, nous expédions en Suisse et à l'international. Les frais de livraison sont communiqués avant la confirmation. Pour l'étranger, des droits de douane peuvent s'ajouter."],
+  ["Puis-je retourner un produit personnalisé ?", "Un produit personnalisé n'est ni repris ni échangé pour un simple changement d'avis. En cas de défaut, d'erreur de notre part ou de non-conformité, nous trouvons une solution : réparation, remplacement ou remboursement."],
+  ["Combien ça coûte ?", "Le prix dépend du support, de la technique et de la quantité. Le devis est gratuit et sans engagement."]
+];
+
+/* ---------- Ajuste la taille des textes SVG ---------- */
+function ajuster(root = document) {
+  $$("text[data-max]", root).forEach(el => {
+    try {
+      const max = +el.dataset.max;
+      let size = parseFloat(el.getAttribute("font-size"));
+      const w = el.getComputedTextLength();
+      if (w > max) el.setAttribute("font-size", (size * max / w).toFixed(1));
+      else if (w < max * 0.6 && el.dataset.base) el.setAttribute("font-size", Math.min(+el.dataset.base, size * (max * 0.85) / w).toFixed(1));
+    } catch (e) { /* rien */ }
+  });
+}
+
+/* ---------- Coordonnées ---------- */
+function coordonnees() {
+  const salut = "Bonjour Duo Design ! J'aimerais avoir des informations sur vos créations personnalisées.";
+  $$("[data-wa]").forEach(a => { a.href = wa(salut); a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-mail]").forEach(a => { a.href = `mailto:${CONFIG.email}`; });
+  $$("[data-insta]").forEach(a => { a.href = CONFIG.instagram; });
+  $$("[data-phone-text]").forEach(el => { el.textContent = CONFIG.telephoneAffiche; });
+  $$("[data-email-text]").forEach(el => { el.textContent = CONFIG.email; });
+  $$("[data-insta-text]").forEach(el => { el.textContent = CONFIG.instagramAffiche; });
+  $$("[data-legal]").forEach(el => { el.textContent = CONFIG.responsable; });
+  $("#year").textContent = new Date().getFullYear();
+}
+
+/* ---------- Menu ---------- */
+function menu() {
+  const b = $("#burger"), nav = $("#nav"), top = $("#top");
+  const fermer = () => { nav.classList.remove("open"); b.setAttribute("aria-expanded", "false"); document.body.classList.remove("locked"); };
+  b.addEventListener("click", () => {
+    const o = nav.classList.toggle("open");
+    b.setAttribute("aria-expanded", String(o));
+    document.body.classList.toggle("locked", o);
+  });
+  $$("a", nav).forEach(a => a.addEventListener("click", fermer));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+  const onScroll = () => top.classList.toggle("is-scrolled", scrollY > 30);
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
+}
+
+/* ---------- Bandeau ---------- */
+function bandeau() {
+  const mots = ["Gravure laser", "Impression DTF", "Sublimation", "Bois", "Verre", "Ardoise", "Plexiglas", "Textile", "Mugs", "Gourdes", "Cadeaux uniques"];
+  const ligne = mots.map(m => `<span>${m}</span><i>★</i>`).join("");
+  $("#bandTrack").innerHTML = ligne + ligne;
+  const mots2 = ["Anniversaire", "Mariage", "Naissance", "Noël", "Entreprise", "Baptême", "Fête", "Pour faire plaisir"];
+  const l2 = mots2.map(m => `<span>${m}</span><i>♥</i>`).join("");
+  $("#bandTrack2").innerHTML = l2 + l2;
+}
+
+/* ---------- Aperçu en direct ---------- */
+const essai = { objet: "gourde", font: "manuscrite", couleur: 0 };
+function rendreEssai() {
+  const texte = $("#tryText").value.trim() || "Votre prénom";
+  const o = OBJETS[essai.objet];
+  const stage = $("#stage");
+  stage.style.setProperty("--stage", o.fond);
+  const coul = COULEURS[essai.couleur];
+  stage.innerHTML = o.svg(texte, essai.font, coul.c ? { encre: coul.c } : {});
+  ajuster(stage);
+  $("#tryInfo").innerHTML = `<b>${esc(o.nom)}</b> · technique : ${esc(o.tech)} · écriture ${esc(FONTS[essai.font].label.toLowerCase())} · ${esc(COULEURS[essai.couleur].nom.toLowerCase())}`;
+}
+function boutons(id, liste, cle, label) {
+  const box = $(id);
+  box.innerHTML = liste.map(k => `<button type="button" data-k="${k}" aria-pressed="${essai[cle] === k}">${label(k)}</button>`).join("");
+  box.addEventListener("click", e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    essai[cle] = btn.dataset.k;
+    $$("button", box).forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    rendreEssai();
+  });
+}
+function initEssai() {
+  boutons("#pickProduct", ESSAI, "objet", k => OBJETS[k].nom.split(" ")[0]);
+  boutons("#pickFont", Object.keys(FONTS), "font", k => FONTS[k].label);
+  const sw = $("#pickColor");
+  sw.innerHTML = COULEURS.map((c, i) => `<button type="button" data-i="${i}" aria-label="${c.nom}" title="${c.nom}" aria-pressed="${i === 0}" style="--c:${c.vue || c.c}"></button>`).join("");
+  sw.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    essai.couleur = +b.dataset.i;
+    $$("button", sw).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    rendreEssai();
+  });
+  $("#tryText").addEventListener("input", rendreEssai);
+  $("#tryOrder").addEventListener("click", () => {
+    const o = OBJETS[essai.objet];
+    const texte = $("#tryText").value.trim();
+    preremplir(o.nom, "", texte ? `Texte : « ${texte} », écriture ${FONTS[essai.font].label.toLowerCase()}, couleur ${COULEURS[essai.couleur].nom.toLowerCase()}.` : "", o.tech);
+  });
+  rendreEssai();
+}
+
+/* ---------- Techniques, galerie, occasions, FAQ ---------- */
+function techniques() {
+  $("#techGrid").innerHTML = TECH.map(t => `
+    <article class="tcard rv" style="--bg:${t.bg}">
+      <div class="tcard__ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${t.ico}</svg></div>
+      <h3>${t.titre}</h3><p>${t.texte}</p>
+      <ul class="tags">${t.tags.map(x => `<li>${x}</li>`).join("")}</ul>
+    </article>`).join("");
+}
+
+function galerie() {
+  $("#filters").innerHTML = Object.entries(CATS).map(([k, v], i) => `<button type="button" role="tab" data-f="${k}" aria-selected="${i === 0}">${v}</button>`).join("");
+  $("#grid").innerHTML = CREATIONS.map((c, i) => {
+    const o = OBJETS[c.o];
+    return `<button type="button" class="card rv" data-cat="${c.cat}" data-i="${i}" aria-label="Demander un devis : ${esc(o.nom)} « ${esc(c.t)} »">
+      <div class="card__pic" style="--bg:${o.fond}">${o.svg(c.t, c.f, c.c)}</div>
+      <div class="card__body"><h3>${esc(o.nom)}</h3><p>${esc(c.texte)}</p><span class="card__cta">Je veux la même →</span></div>
+    </button>`;
+  }).join("");
+  $("#produits").innerHTML = [...new Set(Object.values(OBJETS).map(o => o.nom))].map(n => `<option value="${n}">`).join("");
+
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#filters button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    $$("#grid .card").forEach(card => {
+      const ok = b.dataset.f === "tout" || card.dataset.cat === b.dataset.f;
+      card.hidden = !ok; if (ok) card.classList.add("on");
+    });
+  });
+  $("#grid").addEventListener("click", e => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const c = CREATIONS[card.dataset.i], o = OBJETS[c.o];
+    preremplir(o.nom, "", `Modèle comme « ${c.t} » vu sur le site.`, o.tech);
+  });
+}
+
+function occasions() {
+  $("#occGrid").innerHTML = OCCASIONS.map(o => `
+    <button type="button" class="rv" style="--bg:${o.bg}" data-occ="${o.nom}">
+      <span class="occ__ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${o.ico}</svg></span>
+      <span><strong>${o.nom}</strong><small>${o.txt}</small></span>
+    </button>`).join("");
+  $("#occGrid").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (b) preremplir("", b.dataset.occ);
+  });
+  $$("[data-preset]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); preremplir(a.dataset.preset, a.dataset.occasion); }));
+}
+
+function choix() {
+  $$("[data-chips]").forEach(box => {
+    const c = CHOIX[box.dataset.chips];
+    box.innerHTML = c.items.map(v => `<label><input type="${c.type}" name="${box.dataset.chips}" value="${v}"><span>${v}</span></label>`).join("");
+  });
+}
+
+function remises() {
+  $("#dealsGrid").innerHTML = REMISES.map(r => `<div class="deal rv"><span class="deal__tag" style="--bg:${r.bg}">${r.tag}</span><p>${r.txt}</p></div>`).join("");
+}
+
+function faq() {
+  $("#faqList").innerHTML = FAQ.map(([q, r]) => `<details class="rv"><summary>${q}</summary><p>${r}</p></details>`).join("");
+}
+
+/* ---------- Formulaire de devis ---------- */
+function preremplir(produit, occasion, idee, technique) {
+  const f = $("#devisForm");
+  if (produit) f.produit.value = produit;
+  if (occasion) f.occasion.value = occasion;
+  if (idee) f.message.value = idee;
+  if (technique) {
+    const r = $$('input[name="technique"]', f).find(x => technique.startsWith(x.value));
+    if (r) r.checked = true;
+  }
+  $("#devis").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => f.prenom.focus({ preventScroll: true }), 700);
+}
+
+function message(f) {
+  const d = new FormData(f);
+  const tous = (n) => d.getAll(n).join(", ");
+  const date = d.get("date") ? new Date(d.get("date") + "T12:00").toLocaleDateString("fr-CH", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const nom = [d.get("prenom").trim(), d.get("nom").trim()].filter(Boolean).join(" ");
+  const l = ["Bonjour Duo Design ! ✨", `Je m'appelle ${nom} et j'aimerais un devis.`, ""];
+  const ajout = (label, val) => { if (val && String(val).trim()) l.push(`${label} : ${String(val).trim()}`); };
+  l.push("— Ma création —");
+  ajout("🎁 Produit", d.get("produit"));
+  ajout("🔢 Quantité", d.get("quantite") || 1);
+  ajout("📏 Dimensions", d.get("dimensions"));
+  ajout("🛠️ Technique", d.get("technique"));
+  ajout("✏️ Personnalisation", tous("perso"));
+  ajout("💬 Texte / message", d.get("message"));
+  l.push("", "— Mes préférences —");
+  ajout("🎨 Style", tous("style"));
+  ajout("🌈 Couleurs", tous("couleurs"));
+  ajout("✨ Finition", d.get("finition"));
+  ajout("🎉 Occasion", d.get("occasion"));
+  l.push("", "— Budget et réception —");
+  ajout("💰 Budget", d.get("budget"));
+  ajout("📅 Réception souhaitée", date);
+  ajout("📦 Livraison", d.get("livraison"));
+  ajout("💡 Autres envies", d.get("envies"));
+  l.push("", "— Mes coordonnées —");
+  ajout("📧 E-mail", d.get("email"));
+  ajout("📞 Téléphone", d.get("tel"));
+  l.push(`🔔 Nouveautés et offres : ${d.get("nouveautes") ? "oui, je veux être informé(e)" : "non merci"}`);
+  return l.join("\n");
+}
+
+function formulaire() {
+  const f = $("#devisForm");
+  const t = new Date();
+  f.date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  f.addEventListener("input", e => { if (e.target.value.trim()) e.target.classList.remove("bad"); });
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    let premier = null;
+    ["prenom", "produit", "message"].forEach(n => {
+      const vide = !f[n].value.trim();
+      f[n].classList.toggle("bad", vide);
+      if (vide && !premier) premier = f[n];
+    });
+    $("#formError").textContent = premier ? "Merci de remplir les champs marqués d'une étoile (*)." : "";
+    if (premier) { premier.focus(); return; }
+    window.open(wa(message(f)), "_blank", "noopener");
+  });
+  $("#mailLink").addEventListener("click", e => {
+    e.preventDefault();
+    const corps = f.prenom.value.trim() && f.produit.value.trim() ? message(f) : "Bonjour Duo Design,\n\nJ'aimerais un devis pour : \n\nMerci !";
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Demande de devis – Duo Design")}&body=${encodeURIComponent(corps)}`;
+  });
+}
+
+/* ---------- Mentions légales ---------- */
+function mentions() {
+  const d = $("#legal");
+  $("#openLegal").addEventListener("click", e => { e.preventDefault(); d.showModal ? d.showModal() : d.setAttribute("open", ""); });
+  $("#closeLegal").addEventListener("click", () => d.close ? d.close() : d.removeAttribute("open"));
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+}
+
+/* ---------- Apparition au défilement ---------- */
+function apparitions() {
+  const els = $$(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("on")); return; }
+  const obs = new IntersectionObserver(list => list.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("on"); obs.unobserve(en.target); }
+  }), { threshold: .1 });
+  els.forEach(el => obs.observe(el));
+}
+
+/* ---------- Accueil : prénoms qui changent ---------- */
+function accueil() {
+  const noms = ["Léa", "Noah", "Mamie", "Emma", "Papa", "Zoé", "Team", "Hugo"];
+  const mug = $("#floatMug"), tag = $("#floatTag");
+  let i = 0;
+  const dessiner = () => {
+    mug.innerHTML = OBJETS.mug.svg(noms[i % noms.length], "manuscrite");
+    tag.innerHTML = OBJETS.medaille.svg(noms[(i + 3) % noms.length], "elegante");
+    ajuster(mug); ajuster(tag);
+  };
+  dessiner();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => {
+    mug.classList.add("swap"); tag.classList.add("swap");
+    setTimeout(() => { i++; dessiner(); mug.classList.remove("swap"); tag.classList.remove("swap"); }, 260);
+  }, 2600);
+}
+
+/* ---------- Compteurs ---------- */
+function compteurs() {
+  const els = $$("[data-count]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(list => list.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, fin = +el.dataset.count, suf = el.dataset.suffix || "";
+    let n = 0; obs.unobserve(el);
+    const pas = () => { n = Math.min(fin, n + Math.ceil(fin / 20)); el.textContent = n + suf; if (n < fin) requestAnimationFrame(pas); };
+    pas();
+  }), { threshold: .5 });
+  els.forEach(el => obs.observe(el));
+}
+
+/* ---------- Démarrage ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  coordonnees();
+  menu();
+  bandeau();
+  techniques();
+  galerie();
+  occasions();
+  faq();
+  choix();
+  remises();
+  initEssai();
+  accueil();
+  compteurs();
+  formulaire();
+  mentions();
+  apparitions();
+  ajuster();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster());
+});
+}
