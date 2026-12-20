@@ -35,7 +35,7 @@ function txt(t, font, x, y, max, base, fill, extra = "") {
 /* ---------- Dessins des objets (SVG) ---------- */
 const OBJETS = {
   gourde: {
-    nom: "Gourde gravée", tech: "Gravure laser", fond: "#f6ecd2",
+    nom: "Gourde gravée", tech: "Gravure laser", fond: "#e3f3e1",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Gourde gravée « ${esc(t)} »">
       <ellipse cx="200" cy="322" rx="70" ry="10" fill="rgba(23,19,14,.18)"/>
       <rect x="170" y="14" width="60" height="44" rx="10" fill="#c98a4b" stroke="#17130e" stroke-width="4"/>
@@ -46,7 +46,7 @@ const OBJETS = {
     </svg>`
   },
   mug: {
-    nom: "Mug personnalisé", tech: "Sublimation", fond: "#efe2bd",
+    nom: "Mug personnalisé", tech: "Sublimation", fond: "#d6ecd2",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Mug personnalisé « ${esc(t)} »">
       <ellipse cx="180" cy="300" rx="110" ry="12" fill="rgba(23,19,14,.18)"/>
       <path d="M282 120h22a40 40 0 0 1 0 80h-22" fill="none" stroke="#17130e" stroke-width="22"/>
@@ -55,11 +55,11 @@ const OBJETS = {
       <ellipse cx="179" cy="80" rx="107" ry="12" fill="#e9e3d6" stroke="#17130e" stroke-width="4"/>
       <path d="M132 40c-8 12 8 16 0 28M180 34c-8 12 8 16 0 28M228 40c-8 12 8 16 0 28" stroke="rgba(23,19,14,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
       <circle cx="120" cy="250" r="8" fill="#e8c766"/><circle cx="240" cy="128" r="6" fill="#d8b24a"/><path d="M110 128l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z" fill="#e8c766"/>
-      ${txt(t, f, 179, 192, 170, 58, c.encre || "#b8901f")}
+      ${txt(t, f, 179, 192, 170, 58, c.encre || "#7e4625")}
     </svg>`
   },
   medaille: {
-    nom: "Médaille pour animal", tech: "Gravure laser", fond: "#e9d49a",
+    nom: "Médaille pour animal", tech: "Gravure laser", fond: "#c8e7c5",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Médaille gravée « ${esc(t)} »">
       <circle cx="200" cy="44" r="24" fill="none" stroke="#9a9488" stroke-width="9"/>
       <circle cx="200" cy="186" r="128" fill="#17130e"/>
@@ -71,17 +71,17 @@ const OBJETS = {
     </svg>`
   },
   tshirt: {
-    nom: "T-shirt imprimé", tech: "Impression DTF", fond: "#fbf6ea",
+    nom: "T-shirt imprimé", tech: "Impression DTF", fond: "#f2faf1",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="T-shirt imprimé « ${esc(t)} »">
       <path d="M140 26l-74 38-48 78 56 30 24-40v188h204V132l24 40 56-30-48-78-74-38c-6 26-30 42-60 42s-54-16-60-42z" fill="${c.corps || "#ffffff"}" stroke="#17130e" stroke-width="4" stroke-linejoin="round"/>
       <path d="M150 30c8 20 28 32 50 32s42-12 50-32" fill="none" stroke="#17130e" stroke-width="4"/>
-      <circle cx="200" cy="200" r="54" fill="${c.motif || "#e8c766"}" opacity=".9"/>
-      <path d="M200 168l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#b8901f"/>
+      <circle cx="200" cy="200" r="54" fill="${c.motif || "#c8e7c5"}" opacity=".9"/>
+      <path d="M200 168l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#945f40"/>
       ${txt(t, f, 200, 128, 170, 46, c.encre || "#17130e")}
     </svg>`
   },
   plaque: {
-    nom: "Plaque en bois", tech: "Gravure laser", fond: "#efe2bd",
+    nom: "Plaque en bois", tech: "Gravure laser", fond: "#d6ecd2",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Plaque en bois gravée « ${esc(t)} »">
       <defs><linearGradient id="bois" x1="0" x2="1"><stop offset="0" stop-color="#d79a5c"/><stop offset=".5" stop-color="#e8b47a"/><stop offset="1" stop-color="#c8864a"/></linearGradient></defs>
       <ellipse cx="200" cy="292" rx="160" ry="12" fill="rgba(23,19,14,.18)"/>
@@ -93,7 +93,7 @@ const OBJETS = {
     </svg>`
   },
   ardoise: {
-    nom: "Ardoise gravée", tech: "Gravure laser", fond: "#f6ecd2",
+    nom: "Ardoise gravée", tech: "Gravure laser", fond: "#e3f3e1",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Ardoise gravée « ${esc(t)} »">
       <ellipse cx="200" cy="300" rx="150" ry="12" fill="rgba(23,19,14,.18)"/>
       <path d="M58 52h284l18 18v206l-18 18H58l-18-18V70z" fill="#2f3337" stroke="#17130e" stroke-width="4"/>
@@ -103,28 +103,28 @@ const OBJETS = {
     </svg>`
   },
   boule: {
-    nom: "Boule de Noël", tech: "Gravure laser", fond: "#efe2bd",
+    nom: "Boule de Noël", tech: "Gravure laser", fond: "#d6ecd2",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Boule de Noël « ${esc(t)} »">
       <path d="M200 6v30" stroke="#17130e" stroke-width="4"/>
       <rect x="178" y="34" width="44" height="30" rx="6" fill="#e8b93d" stroke="#17130e" stroke-width="4"/>
-      <circle cx="200" cy="190" r="128" fill="${c.corps || "#b8901f"}" stroke="#17130e" stroke-width="4"/>
+      <circle cx="200" cy="190" r="128" fill="${c.corps || "#945f40"}" stroke="#17130e" stroke-width="4"/>
       <path d="M86 150c70 26 158 26 228 0M84 234c72 26 160 26 232 0" stroke="rgba(255,255,255,.35)" stroke-width="6" fill="none"/>
       <circle cx="150" cy="120" r="18" fill="rgba(255,255,255,.35)"/>
       ${txt(t, f, 200, 194, 200, 56, c.encre || "#ffffff")}
     </svg>`
   },
   porteCle: {
-    nom: "Porte-clés", tech: "Gravure ou sublimation", fond: "#fbf6ea",
+    nom: "Porte-clés", tech: "Gravure ou sublimation", fond: "#f2faf1",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Porte-clés « ${esc(t)} »">
       <circle cx="120" cy="80" r="44" fill="none" stroke="#9a9488" stroke-width="10"/>
       <path d="M150 112l26 26" stroke="#9a9488" stroke-width="10"/>
-      <rect x="150" y="130" width="210" height="130" rx="34" fill="${c.corps || "#e8c766"}" stroke="#17130e" stroke-width="4" transform="rotate(-8 255 195)"/>
+      <rect x="150" y="130" width="210" height="130" rx="34" fill="${c.corps || "#c8e7c5"}" stroke="#17130e" stroke-width="4" transform="rotate(-8 255 195)"/>
       <circle cx="180" cy="152" r="10" fill="#fff" stroke="#17130e" stroke-width="4"/>
       ${txt(t, f, 0, 0, 160, 50, c.encre || "#17130e", `transform="translate(262 204) rotate(-8)"`)}
     </svg>`
   },
   verre: {
-    nom: "Verre gravé", tech: "Gravure laser", fond: "#e9d49a",
+    nom: "Verre gravé", tech: "Gravure laser", fond: "#c8e7c5",
     svg: (t, f, c = {}) => `<svg viewBox="0 0 400 340" role="img" aria-label="Verre gravé « ${esc(t)} »">
       <ellipse cx="200" cy="318" rx="80" ry="10" fill="rgba(23,19,14,.2)"/>
       <path d="M118 20h164l-10 120a72 72 0 0 1-144 0z" fill="rgba(255,255,255,.55)" stroke="#17130e" stroke-width="4"/>
@@ -141,8 +141,8 @@ const COULEURS = [
   { nom: "Doré", c: "#d9a521" },
   { nom: "Noir", c: "#17130e" },
   { nom: "Blanc", c: "#ffffff" },
-  { nom: "Or rose", c: "#c98a7a" },
-  { nom: "Bronze", c: "#8c6a3f" },
+  { nom: "Vert pastel", c: "#8fc58a" },
+  { nom: "Chocolat", c: "#7e4625" },
   { nom: "Argenté", c: "#b9bec4" }
 ];
 
@@ -159,7 +159,7 @@ const CREATIONS = [
   { o: "ardoise", t: "Bon appétit", f: "manuscrite", cat: "gravure", texte: "Dessous de plat, menu ou déco en ardoise naturelle." },
   { o: "boule", t: "Noël 2026", f: "manuscrite", cat: "evenements", texte: "Boules et décorations aux prénoms de toute la famille." },
   { o: "verre", t: "Les mariés", f: "elegante", cat: "evenements", texte: "Verres, flûtes et souvenirs pour le grand jour." },
-  { o: "tshirt", t: "Votre logo", f: "moderne", cat: "textile", c: { corps: "#17130e", motif: "#d8b24a", encre: "#f3d77a" }, texte: "Tenues d'équipe et vêtements de travail à votre image." },
+  { o: "tshirt", t: "Votre logo", f: "moderne", cat: "textile", c: { corps: "#17130e", motif: "#945f40", encre: "#c8e7c5" }, texte: "Tenues d'équipe et vêtements de travail à votre image." },
   { o: "porteCle", t: "Mimi", f: "manuscrite", cat: "objets", texte: "Petit cadeau, grand effet : bois, métal ou couleur." },
   { o: "mug", t: "Mamie d'amour", f: "manuscrite", cat: "objets", c: { encre: "#17130e" }, texte: "Le cadeau qui fait plaisir tous les matins." },
   { o: "plaque", t: "Bienvenue", f: "manuscrite", cat: "evenements", texte: "Panneau de bienvenue, plan de table, décoration de fête." }
@@ -167,22 +167,22 @@ const CREATIONS = [
 const CATS = { tout: "Tout", gravure: "Gravure", textile: "Textile", objets: "Objets", evenements: "Événements" };
 
 const TECH = [
-  { titre: "Gravure laser", bg: "#f6ecd2", texte: "Un marquage net, précis et indélébile sur bois, verre, ardoise, plexiglas et bien d'autres supports.", tags: ["Bois", "Verre", "Ardoise", "Plexiglas"],
+  { titre: "Gravure laser", bg: "#e3f3e1", texte: "Un marquage net, précis et indélébile sur bois, verre, ardoise, plexiglas et bien d'autres supports.", tags: ["Bois", "Verre", "Ardoise", "Plexiglas"],
     ico: '<path d="M18 6h12v10l-4 6h-4l-4-6z"/><path d="M24 22v6"/><path d="M24 31l-3 5M24 31l3 5M24 31v6"/><rect x="6" y="38" width="36" height="5" rx="1.5"/>' },
-  { titre: "Impression DTF", bg: "#fbf6ea", texte: "Des couleurs éclatantes qui tiennent au lavage, pour t-shirts, sweats, sacs et textiles.", tags: ["T-shirts", "Sweats", "Tote bags", "Tabliers"],
+  { titre: "Impression DTF", bg: "#f2faf1", texte: "Des couleurs éclatantes qui tiennent au lavage, pour t-shirts, sweats, sacs et textiles.", tags: ["T-shirts", "Sweats", "Tote bags", "Tabliers"],
     ico: '<path d="M17 6l-9 5-4 10 6 3 3-5v23h22V19l3 5 6-3-4-10-9-5c-1 3-4 5-7 5s-6-2-7-5z"/><circle cx="24" cy="27" r="5"/>' },
-  { titre: "Sublimation", bg: "#efe2bd", texte: "Vos photos et motifs intégrés dans la matière : mugs, gourdes, coussins, porte-clés…", tags: ["Mugs", "Gourdes", "Coussins", "Accessoires"],
+  { titre: "Sublimation", bg: "#d6ecd2", texte: "Vos photos et motifs intégrés dans la matière : mugs, gourdes, coussins, porte-clés…", tags: ["Mugs", "Gourdes", "Coussins", "Accessoires"],
     ico: '<path d="M8 16h26v18a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M34 20h3a5 5 0 0 1 0 10h-3"/><path d="M15 4c-2 3 2 5 0 8M22 4c-2 3 2 5 0 8M29 4c-2 3 2 5 0 8"/>' },
   { titre: "Sur mesure", bg: "#ffffff", texte: "Une idée qui ne rentre dans aucune case ? On l'imagine avec vous, de A à Z.", tags: ["Décoration", "Événements", "Cadeaux", "Idées folles"],
     ico: '<path d="M24 4l4.5 11.5L40 20l-11.5 4.5L24 36l-4.5-11.5L8 20l11.5-4.5z"/><path d="M38 34l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>' }
 ];
 
 const OCCASIONS = [
-  { nom: "Anniversaire", txt: "Prénom, âge, date : le cadeau qu'on garde.", bg: "#fbf6ea", ico: '<path d="M8 22h32v18H8z"/><path d="M4 40h40"/><path d="M16 22v-6M24 22v-6M32 22v-6"/><path d="M16 12c-2-3 2-5 0-8M24 12c-2-3 2-5 0-8M32 12c-2-3 2-5 0-8"/>' },
+  { nom: "Anniversaire", txt: "Prénom, âge, date : le cadeau qu'on garde.", bg: "#f2faf1", ico: '<path d="M8 22h32v18H8z"/><path d="M4 40h40"/><path d="M16 22v-6M24 22v-6M32 22v-6"/><path d="M16 12c-2-3 2-5 0-8M24 12c-2-3 2-5 0-8M32 12c-2-3 2-5 0-8"/>' },
   { nom: "Mariage", txt: "Plan de table, panneaux, cadeaux invités.", bg: "#ffffff", ico: '<circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M26 6l4 6 4-6-4-3z"/>' },
-  { nom: "Noël", txt: "Boules gravées, mugs, cadeaux sous le sapin.", bg: "#f6ecd2", ico: '<path d="M24 4l12 16h-6l10 14H8l10-14h-6z"/><path d="M24 34v8"/>' },
-  { nom: "Naissance", txt: "Plaque de naissance, souvenirs, faire-part.", bg: "#f6ecd2", ico: '<circle cx="24" cy="18" r="10"/><path d="M10 44c2-10 8-14 14-14s12 4 14 14"/><circle cx="20" cy="17" r="1.5"/><circle cx="28" cy="17" r="1.5"/>' },
-  { nom: "Entreprise", txt: "Logo sur textile, goodies, cadeaux clients.", bg: "#fbf6ea", ico: '<rect x="6" y="16" width="36" height="26" rx="3"/><path d="M18 16v-6h12v6"/><path d="M6 28h36"/>' },
+  { nom: "Noël", txt: "Boules gravées, mugs, cadeaux sous le sapin.", bg: "#e3f3e1", ico: '<path d="M24 4l12 16h-6l10 14H8l10-14h-6z"/><path d="M24 34v8"/>' },
+  { nom: "Naissance", txt: "Plaque de naissance, souvenirs, faire-part.", bg: "#e3f3e1", ico: '<circle cx="24" cy="18" r="10"/><path d="M10 44c2-10 8-14 14-14s12 4 14 14"/><circle cx="20" cy="17" r="1.5"/><circle cx="28" cy="17" r="1.5"/>' },
+  { nom: "Entreprise", txt: "Logo sur textile, goodies, cadeaux clients.", bg: "#f2faf1", ico: '<rect x="6" y="16" width="36" height="26" rx="3"/><path d="M18 16v-6h12v6"/><path d="M6 28h36"/>' },
   { nom: "Pour faire plaisir", txt: "Parce qu'il n'y a pas besoin de raison.", bg: "#ffffff", ico: '<path d="M24 40S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 22-18 22z"/>' }
 ];
 
@@ -194,9 +194,9 @@ const CHOIX = {
 };
 
 const REMISES = [
-  { tag: "Quantité", bg: "#f6ecd2", txt: "Des tarifs préférentiels pour les commandes groupées ou les grandes quantités." },
-  { tag: "Pros", bg: "#efe2bd", txt: "Des conditions spéciales pour les entreprises, associations et revendeurs." },
-  { tag: "Promos", bg: "#e9d49a", txt: "Ponctuellement, des réductions et offres spéciales sur une sélection de créations." },
+  { tag: "Quantité", bg: "#e3f3e1", txt: "Des tarifs préférentiels pour les commandes groupées ou les grandes quantités." },
+  { tag: "Pros", bg: "#d6ecd2", txt: "Des conditions spéciales pour les entreprises, associations et revendeurs." },
+  { tag: "Promos", bg: "#c8e7c5", txt: "Ponctuellement, des réductions et offres spéciales sur une sélection de créations." },
   { tag: "Fidélité", bg: "#ffffff", txt: "Des avantages pour nos clients réguliers. Merci de revenir nous voir !" }
 ];
 

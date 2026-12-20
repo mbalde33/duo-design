@@ -603,3 +603,119 @@ h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); }
 .cgv__toc { background: #fff; border: 1.5px solid var(--line); }
 .cgv__toc a:hover { background: var(--sun); }
 .art { border-bottom-color: #efe3c6; }
+
+/* ==========================================================
+   THÈME VERT PASTEL ET CHOCOLAT
+   Vert pris sur la housse « Vert Pastel », chocolat sur la tablette.
+   ========================================================== */
+:root {
+  --vert: #c8e7c5;         /* vert pastel : fond principal */
+  --vert-2: #e3f3e1;       /* vert très clair */
+  --vert-3: #f2faf1;
+  --choco: #945f40;        /* chocolat au lait */
+  --choco-fonce: #7e4625;  /* chocolat foncé */
+  --choco-clair: #af7d5c;
+  --sun: var(--vert);
+  --sun-2: var(--vert-2);
+  --soft: var(--vert-3);
+  --pink: var(--choco-fonce);
+  --pink-2: var(--vert-2);
+  --teal: var(--choco-clair);
+  --teal-2: var(--vert-2);
+  --ink: #3b2416;          /* texte : chocolat très foncé */
+  --muted: #6d5545;
+  --line: #a8d1a3;
+  --gold: linear-gradient(135deg, #b8875f 0%, #945f40 45%, #7e4625 100%);
+  --shadow: 0 14px 34px rgba(80, 45, 20, .12);
+  --shadow-gold: 0 10px 24px rgba(126, 70, 37, .32);
+}
+body { background: var(--vert); }
+
+/* Boutons chocolat */
+.btn--pink, .btn--sun { background: var(--gold); color: #fff; border-color: var(--choco-fonce); }
+.btn--ink { background: var(--choco-fonce); color: #fff; border-color: var(--choco-fonce); }
+.btn--line { background: #fff; color: var(--choco-fonce); border-color: var(--choco-clair); }
+
+/* En-tête chocolat */
+.top, .top.is-scrolled { background: var(--choco); box-shadow: 0 6px 20px rgba(80, 45, 20, .25); }
+.brand__name { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.nav a:not(.btn) { color: #fff; }
+.nav a:not(.btn)::after { background: var(--vert); }
+.nav .btn--ink { background: var(--vert); color: var(--choco-fonce); border-color: var(--vert); }
+.brand__badge { border-color: var(--vert); box-shadow: 0 0 0 2px var(--choco-fonce); }
+.burger { background: transparent; border-color: rgba(255, 255, 255, .6); }
+.burger span { background: #fff; }
+@media (max-width: 1180px) {
+  .top, .top.is-scrolled { background: var(--choco); }
+  .nav { background: var(--choco); border-bottom: 0; }
+  .nav a:not(.btn) { border-bottom-color: rgba(255, 255, 255, .15); }
+}
+
+/* Accueil */
+.hero { background-color: var(--vert); background-image: radial-gradient(rgba(126, 70, 37, .1) 1.5px, transparent 1.5px); }
+.hero::before { background: var(--choco); opacity: .9; }
+.hero::after { background: var(--vert-2); border-color: var(--line); }
+.hl { background: var(--choco); color: #fff; }
+.hand--pink, .hand--sun { color: var(--choco-fonce); }
+.sticker { background: var(--choco) !important; color: #fff !important; }
+.float--mug { background: var(--vert-2); }
+.note { color: var(--choco-fonce); }
+
+/* Bandeaux chocolat */
+.band { background: var(--choco-fonce); }
+.band__track span, .band__track span:nth-of-type(n) { color: #fff; }
+.band__track i { color: var(--vert); }
+.bands .band--pink { background: var(--choco-clair); }
+.band--pink .band__track span, .band--pink .band__track span:nth-of-type(n) { color: #fff; }
+.band--pink .band__track i { color: var(--choco-fonce); }
+
+/* Sections */
+.sec { background-color: var(--vert); }
+.sec--try, .sec--teal { background: var(--vert-2); --wave: var(--vert-2); }
+.sec--sun { background-color: var(--vert); background-image: radial-gradient(rgba(126, 70, 37, .1) 1.5px, transparent 1.5px); --wave: var(--vert); }
+.sec--soft { background: var(--vert-3); --wave: var(--vert-3); }
+.sec--pink { background: var(--vert-2); --wave: var(--vert-2); }
+.sec--ink { background: var(--choco); color: #fff; --wave: var(--choco); }
+.sec--ink .hand { color: var(--vert); }
+.lead--light { color: #f3e6da; }
+.checks li::before { background: var(--vert); color: var(--choco-fonce); border: 0; }
+.stat { background: #fff !important; color: var(--ink) !important; border-color: transparent; }
+.stat strong { background: none; color: var(--choco-fonce); -webkit-text-fill-color: var(--choco-fonce); }
+
+/* Cartes blanches sur fond vert */
+.card, .tcard, .deal, .pay__card, .occ button, .steps li, .ccard, .infos, .studio__panel, .faq details, .form { border-color: var(--line); }
+.tcard__ico, .occ__ico, .pay__ico { color: var(--choco-fonce); border-color: var(--line); }
+.tags li { color: var(--choco-fonce); border-color: var(--line); background: var(--vert-3); }
+.deal__tag, .steps b, .part legend b, .art h2 b { background: var(--gold) !important; color: #fff !important; }
+.infos li::before { background: var(--vert); color: var(--choco-fonce); }
+.card__cta, .devis__alt a, .deals__note a, .pay__note a, .art a { color: var(--choco-fonce); }
+
+/* Onglets, filtres et choix en chocolat */
+.pick button[aria-pressed="true"], .filters button[aria-selected="true"] { background: var(--choco); color: #fff; border-color: var(--choco-fonce); }
+.chips input:checked + span, .chips input[type="checkbox"]:checked + span { background: var(--choco); color: #fff; border-color: var(--choco-fonce); }
+.pick button, .filters button, .chips span { background: #fff; border-color: var(--line); }
+.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--choco-fonce); }
+.studio__stage::after { color: var(--choco-fonce); }
+.studio__info { background: var(--vert-3); }
+.optin { background: var(--vert-3); }
+.optin input { accent-color: var(--choco); }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--choco); box-shadow: 0 0 0 4px rgba(148, 95, 64, .2); }
+.fld select { background-image: linear-gradient(45deg, transparent 50%, var(--choco) 50%), linear-gradient(135deg, var(--choco) 50%, transparent 50%); }
+.faq details[open] { background: var(--vert-3); }
+.faq summary::after { background: var(--choco); color: #fff; }
+.pay__note { border-color: var(--choco-clair); }
+.form__thanks { color: var(--choco-fonce); }
+.brand__badge--xl { box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--choco-clair), 0 24px 50px rgba(80, 45, 20, .3); }
+
+/* Pied de page chocolat foncé */
+.foot { background: var(--choco-fonce); }
+.foot p { color: #ecd9c8; }
+.foot .brand__badge { border-color: var(--vert); }
+.foot__nav a:hover { color: var(--vert); }
+.modal__x { background: var(--choco); color: #fff; }
+
+/* Page CGV */
+.page-cgv .top { background: var(--choco); }
+.cgv-hero { background: var(--vert); }
+.cgv__toc { background: #fff; }
+.cgv__toc a:hover { background: var(--vert-2); }
