@@ -783,3 +783,9 @@ body { background: var(--vert); }
   .cr { grid-template-columns: minmax(0, 1fr); }
   .cr__view { position: relative; top: 0; }
 }
+
+/* Atelier 3D intégré dans « Essayez tout de suite » */
+.cr__tabs--all { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+.cr__tabs--all button { padding: .35rem .9rem; font-size: .92rem; }
+.cr__tabs--all button[aria-pressed="true"] { background: var(--choco); color: #fff; }
+#essayer .studio[hidden], #cr3dBox[hidden] { display: none !important; }

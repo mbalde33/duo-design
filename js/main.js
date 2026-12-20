@@ -359,18 +359,43 @@ function rendreEssai() {
   ajuster(stage);
   $("#tryInfo").innerHTML = `<b>${esc(o.nom)}</b> · technique : ${esc(o.tech)} · écriture ${esc(FONTS[essai.font].label.toLowerCase())} · ${esc(COULEURS[essai.couleur].nom.toLowerCase())}`;
 }
+const OBJETS_3D = ["tshirt", "mug"];
+const nomObjet = k => OBJETS[k].nom.split(" ")[0] + (OBJETS_3D.includes(k) ? " 3D" : "");
+function choisirObjet(k) {
+  const avant = essai.objet, etait3D = OBJETS_3D.includes(avant), est3D = OBJETS_3D.includes(k);
+  essai.objet = k;
+  $$("#pickProduct button, #crTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+  const studio = $("#essayer .studio"), box = $("#cr3dBox");
+  if (est3D) {
+    if (!etait3D) {
+      const t = $("#tryText").value.trim();
+      if (t) { cr.d.devant.texte = t; cr.d.mug.texte = t; }
+    }
+    studio.hidden = true; box.hidden = false;
+    crChoisirProduit(k);
+  } else {
+    if (etait3D) {
+      const t = (cr.d[crCle()].texte || "").trim();
+      if (t) $("#tryText").value = t.slice(0, 18);
+    }
+    box.hidden = true; studio.hidden = false;
+    rendreEssai();
+  }
+  if (avant !== k && (etait3D !== est3D)) $("#essayer").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 function boutons(id, liste, cle, label) {
   const box = $(id);
   box.innerHTML = liste.map(k => `<button type="button" data-k="${k}" aria-pressed="${essai[cle] === k}">${label(k)}</button>`).join("");
   box.addEventListener("click", e => {
     const btn = e.target.closest("button"); if (!btn) return;
+    if (cle === "objet") { choisirObjet(btn.dataset.k); return; }
     essai[cle] = btn.dataset.k;
     $$("button", box).forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
     rendreEssai();
   });
 }
 function initEssai() {
-  boutons("#pickProduct", ESSAI, "objet", k => OBJETS[k].nom.split(" ")[0]);
+  boutons("#pickProduct", ESSAI, "objet", nomObjet);
   boutons("#pickFont", Object.keys(FONTS), "font", k => FONTS[k].label);
   const sw = $("#pickColor");
   sw.innerHTML = COULEURS.map((c, i) => `<button type="button" data-i="${i}" aria-label="${c.nom}" title="${c.nom}" aria-pressed="${i === 0}" style="--c:${c.vue || c.c}"></button>`).join("");
@@ -736,6 +761,12 @@ function crCouleurs() {
     + `<label class="cr__custom" title="Couleur personnalisée"><input type="color" id="crCustom" value="${act}"><span>+</span></label>`;
 }
 
+function crChoisirProduit(p) {
+  cr.prod = p;
+  $("#crSides").hidden = p === "mug"; $("#crSizesBox").hidden = p === "mug"; $("#crFace").hidden = p === "mug";
+  $("#crTextColor").value = cr.d[crCle()].couleurTexte;
+  crCouleurs(); crRemplirChamps(); crMaj();
+}
 function initCreer() {
   if (!crCan) return;
   const dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -776,13 +807,9 @@ function initCreer() {
   });
 
   const versRot = (cible) => { cr.vise = cible; cr.auto = false; $("#crSpin").setAttribute("aria-pressed", "false"); };
-  $$(".cr__tabs button").forEach(b => b.addEventListener("click", () => {
-    cr.prod = b.dataset.prod;
-    $$(".cr__tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    $("#crSides").hidden = cr.prod === "mug"; $("#crSizesBox").hidden = cr.prod === "mug"; $("#crFace").hidden = cr.prod === "mug";
-    $("#crTextColor").value = cr.d[crCle()].couleurTexte;
-    crCouleurs(); crRemplirChamps(); crMaj();
-  }));
+  const tabs = $("#crTabs");
+  tabs.innerHTML = ESSAI.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === cr.prod}">${nomObjet(k)}</button>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) choisirObjet(b.dataset.k); });
   $$("#crSides button").forEach(b => b.addEventListener("click", () => {
     cr.side = b.dataset.side;
     $$("#crSides button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
