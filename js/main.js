@@ -562,6 +562,296 @@ function apparitions() {
   els.forEach(el => obs.observe(el));
 }
 
+/* ---------- Atelier 3D : t-shirt sur mannequin et mug ---------- */
+const CR_COULEURS_TSHIRT = ["#ffffff", "#1d1d1f", "#7a1220", "#d62828", "#f77f00", "#f6c1cc", "#f4d35e", "#7bc043", "#1d5fbf", "#6c8ebf", "#1b4d2e", "#2b2364", "#9a9a9a", "#945f40", "#c8e7c5"];
+const CR_COULEURS_MUG = ["#ffffff", "#2e8b57", "#1d6fd1", "#f2c230", "#d62828", "#1d1d1f", "#f6c1cc", "#945f40"];
+const CR_TAILLES = ["XS", "S", "M", "L", "XL", "XXL", "Enfant"];
+const CR_MOTIFS = {
+  coeur: '<path d="M50 88S8 62 8 34a21 21 0 0 1 42-6 21 21 0 0 1 42 6c0 28-42 54-42 54z" fill="#d62828"/>',
+  couronne: '<path d="M10 75l8-45 20 22 12-32 12 32 20-22 8 45z" fill="#d9a521" stroke="#7a5a10" stroke-width="3"/><rect x="10" y="75" width="80" height="12" rx="3" fill="#d9a521"/>',
+  montagne: '<path d="M4 86l30-50 14 20 16-30 32 60z" fill="#1f3b2d"/><path d="M48 26l-7 12 7-2 7 4z" fill="#fff"/><circle cx="78" cy="22" r="8" fill="#f4b400"/>',
+  etoile: '<path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#f4b400" stroke="#9a6b00" stroke-width="3"/>',
+  suisse: '<rect x="8" y="8" width="84" height="84" rx="10" fill="#d52b1e"/><path d="M41 22h18v19h19v18H59v19H41V59H22V41h19z" fill="#fff"/>',
+  patte: '<g fill="#3b2416"><ellipse cx="50" cy="66" rx="20" ry="16"/><circle cx="24" cy="44" r="9"/><circle cx="40" cy="28" r="9"/><circle cx="60" cy="28" r="9"/><circle cx="76" cy="44" r="9"/></g>'
+};
+const CR_NOMS_MOTIFS = { coeur: "Cœur", couronne: "Couronne", montagne: "Montagne", etoile: "Étoile", suisse: "Suisse", patte: "Patte" };
+
+const crDesignVide = (couleurTexte = "#1f1b14") => ({ texte: "", font: "Caveat", couleurTexte, taille: 56, texteY: 72, img: null, imgNom: "", imgTaille: 55, imgY: 38 });
+const cr = {
+  prod: "tshirt", side: "devant", couleur: "#ffffff", couleurMug: "#2e8b57", taille: "M",
+  rot: 0, auto: true, vise: null,
+  d: { devant: { ...crDesignVide(), texte: "Duo Design" }, dos: crDesignVide(), mug: { ...crDesignVide(), texte: "Votre prénom", taille: 62, texteY: 70 } }
+};
+const crCle = () => cr.prod === "mug" ? "mug" : cr.side;
+
+/* Textures (le design est peint à plat puis enroulé autour du modèle) */
+const TEX_W = 1024, TEX_H = 512;
+const crTex = document.createElement("canvas"); crTex.width = TEX_W; crTex.height = TEX_H;
+const crTctx = crTex.getContext("2d", { willReadFrequently: true });
+let crPix = null;
+
+function crPeindreDesign(ctx, d, cx, top, w, h) {
+  if (d.img) {
+    const s = w * d.imgTaille / 100, r = d.img.width / d.img.height;
+    const iw = r >= 1 ? s : s * r, ih = r >= 1 ? s / r : s;
+    ctx.drawImage(d.img, cx - iw / 2, top + h * d.imgY / 100 - ih / 2, iw, ih);
+  }
+  if (d.texte) {
+    ctx.fillStyle = d.couleurTexte; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    let fs = d.taille * (w / 300);
+    const style = d.font === "Playfair Display" ? "italic 700 " : (d.font === "Caveat" ? "700 " : "400 ");
+    ctx.font = `${style}${fs}px "${d.font}", Georgia, serif`;
+    const mw = ctx.measureText(d.texte).width;
+    if (mw > w * 1.05) { fs *= (w * 1.05) / mw; ctx.font = `${style}${fs}px "${d.font}", Georgia, serif`; }
+    ctx.fillText(d.texte, cx, top + h * d.texteY / 100);
+  }
+}
+
+function crConstruireTexture() {
+  const c = crTctx;
+  if (cr.prod === "tshirt") {
+    c.fillStyle = cr.couleur; c.fillRect(0, 0, TEX_W, TEX_H);
+    // devant : centre de la texture ; dos : sur les deux bords (raccord)
+    crPeindreDesign(c, cr.d.devant, TEX_W * 0.5, TEX_H * 0.1, TEX_W * 0.22, TEX_H * 0.62);
+    c.save(); c.beginPath(); c.rect(0, 0, TEX_W, TEX_H); c.clip();
+    crPeindreDesign(c, cr.d.dos, 0, TEX_H * 0.1, TEX_W * 0.22, TEX_H * 0.62);
+    crPeindreDesign(c, cr.d.dos, TEX_W, TEX_H * 0.1, TEX_W * 0.22, TEX_H * 0.62);
+    c.restore();
+  } else {
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, TEX_W, TEX_H);
+    crPeindreDesign(c, cr.d.mug, TEX_W * 0.5, TEX_H * 0.08, TEX_W * 0.34, TEX_H * 0.84);
+  }
+  crPix = c.getImageData(0, 0, TEX_W, TEX_H).data;
+}
+
+/* Rendu 3D maison : chaque ligne du modèle est un cercle, on retrouve l'angle de chaque pixel visible */
+const crCan = $("#cr3d");
+const crCtx = crCan ? crCan.getContext("2d") : null;
+let crImg = null;
+
+function crProfilBuste(v) { // rayon du buste selon la hauteur (0 = épaules, 1 = bas du t-shirt)
+  const pts = [[0, .5], [.05, .86], [.12, 1], [.3, 1], [.55, .9], [.8, .93], [1, .97]];
+  for (let i = 1; i < pts.length; i++) if (v <= pts[i][0]) {
+    const [a, ra] = pts[i - 1], [b, rb] = pts[i], t = (v - a) / (b - a), s = t * t * (3 - 2 * t);
+    return ra + (rb - ra) * s;
+  }
+  return pts[pts.length - 1][1];
+}
+
+function crCylindre(img, W, cx, y0, hauteur, rayonDe, vTex0, vTex1, rot, ombre) {
+  const data = img.data;
+  for (let y = 0; y < hauteur; y++) {
+    const v = y / hauteur, r = rayonDe(v), ty = Math.min(TEX_H - 1, Math.floor((vTex0 + v * (vTex1 - vTex0)) * TEX_H));
+    const py = y0 + y; if (py < 0 || py >= img.height) continue;
+    const xr = Math.floor(r);
+    for (let x = -xr; x <= xr; x++) {
+      const s = x / r; if (s <= -1 || s >= 1) continue;
+      const beta = Math.asin(s);
+      let u = ((beta - rot) / (2 * Math.PI) + 0.5) % 1; if (u < 0) u += 1;
+      const ti = (ty * TEX_W + Math.floor(u * TEX_W)) * 4;
+      const c = Math.cos(beta);
+      const lum = Math.min(1.12, (0.42 + 0.58 * c + 0.18 * Math.max(0, -s) * c) * ombre(v));
+      const pi = (py * W + cx + x) * 4;
+      data[pi] = Math.min(255, crPix[ti] * lum); data[pi + 1] = Math.min(255, crPix[ti + 1] * lum); data[pi + 2] = Math.min(255, crPix[ti + 2] * lum); data[pi + 3] = 255;
+    }
+  }
+}
+
+function crDessiner() {
+  if (!crCtx || !crPix) return;
+  const W = crCan.width, H = crCan.height, k = W / 360, c = crCtx;
+  c.clearRect(0, 0, W, H);
+  if (!crImg || crImg.width !== W) crImg = c.createImageData(W, H);
+  crImg.data.fill(0);
+  const rot = cr.rot;
+  if (cr.prod === "tshirt") {
+    const cx = Math.round(W / 2), top = Math.round(96 * k), ht = Math.round(250 * k), R = 104 * k;
+    // manches : derrière ou devant le buste selon la rotation
+    const manche = (cote, avant) => {
+      const a = rot + cote * Math.PI / 2, z = Math.cos(a), sx = Math.sin(a);
+      if ((z > 0) !== avant) return;
+      const x = cx + sx * R * 0.93, y = top + 18 * k, vis = Math.abs(sx);
+      c.save(); c.translate(x, y); c.rotate(sx * 0.42);
+      const lw = 30 * k * (0.45 + 0.55 * vis), lh = 62 * k;
+      const g = c.createLinearGradient(-lw, 0, lw, 0);
+      g.addColorStop(0, crAssombrir(cr.couleur, .72)); g.addColorStop(.5, crAssombrir(cr.couleur, z > 0 ? 1.02 : .85)); g.addColorStop(1, crAssombrir(cr.couleur, .68));
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(-lw * .7, 0); c.lineTo(lw * .7, 0); c.lineTo(lw, lh); c.quadraticCurveTo(0, lh + 8 * k, -lw, lh); c.closePath(); c.fill();
+      // ouverture de la manche
+      c.beginPath(); c.ellipse(0, lh + 2 * k, lw * .95, (4 + 10 * (1 - vis)) * k, 0, 0, Math.PI * 2); c.fillStyle = crAssombrir(cr.couleur, .55); c.fill();
+      c.restore();
+    };
+    // socle et pied
+    c.fillStyle = "#3a2a20"; c.fillRect(cx - 5 * k, top + ht - 4 * k, 10 * k, 90 * k);
+    c.beginPath(); c.ellipse(cx, top + ht + 88 * k, 70 * k, 13 * k, 0, 0, Math.PI * 2); c.fillStyle = "#2b1d15"; c.fill();
+    manche(1, false); manche(-1, false);
+    crCylindre(crImg, W, cx, top, ht, v => R * crProfilBuste(v), 0, 1, rot, v => 1 - 0.18 * Math.max(0, v - .85) / .15);
+    const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; tmp.getContext("2d").putImageData(crImg, 0, 0);
+    c.drawImage(tmp, 0, 0);
+    manche(1, true); manche(-1, true);
+    // cou du mannequin et col
+    const g = c.createLinearGradient(cx - 26 * k, 0, cx + 26 * k, 0); g.addColorStop(0, "#c9a27c"); g.addColorStop(.5, "#ecd3b4"); g.addColorStop(1, "#b88d65");
+    c.fillStyle = g; c.beginPath(); c.moveTo(cx - 24 * k, top + 6 * k); c.lineTo(cx - 20 * k, top - 46 * k); c.quadraticCurveTo(cx, top - 58 * k, cx + 20 * k, top - 46 * k); c.lineTo(cx + 24 * k, top + 6 * k); c.fill();
+    c.beginPath(); c.ellipse(cx, top - 50 * k, 20 * k, 6 * k, 0, 0, Math.PI * 2); c.fillStyle = "#a87c55"; c.fill();
+    c.beginPath(); c.ellipse(cx, top + 6 * k, 30 * k, 9 * k, 0, 0, Math.PI); c.lineWidth = 5 * k; c.strokeStyle = crAssombrir(cr.couleur, .75); c.stroke();
+  } else {
+    const cx = Math.round(W / 2), top = Math.round(130 * k), ht = Math.round(210 * k), R = 100 * k;
+    const ah = rot - Math.PI / 2, zh = Math.cos(ah), xh = Math.sin(ah);
+    const anse = () => {
+      c.save(); c.translate(cx + xh * (R + 22 * k), top + ht / 2); c.scale(Math.max(.15, Math.abs(xh)), 1);
+      c.beginPath(); c.ellipse(0, 0, 34 * k, 62 * k, 0, 0, Math.PI * 2); c.lineWidth = 20 * k; c.strokeStyle = crAssombrir(cr.couleurMug, zh > 0 ? 1 : .7); c.stroke(); c.restore();
+    };
+    c.beginPath(); c.ellipse(cx, top + ht + 10 * k, R * 1.05, 16 * k, 0, 0, Math.PI * 2); c.fillStyle = "rgba(40,22,10,.18)"; c.fill();
+    if (zh <= 0) anse();
+    crCylindre(crImg, W, cx, top, ht, () => R, 0, 1, rot, () => 1);
+    const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; tmp.getContext("2d").putImageData(crImg, 0, 0);
+    c.drawImage(tmp, 0, 0);
+    // bas arrondi et bord
+    c.beginPath(); c.ellipse(cx, top + ht, R, 14 * k, 0, 0, Math.PI); c.fillStyle = "#d9d6d0"; c.fill();
+    c.beginPath(); c.ellipse(cx, top, R, 18 * k, 0, 0, Math.PI * 2); c.fillStyle = cr.couleurMug; c.fill();
+    c.beginPath(); c.ellipse(cx, top + 3 * k, R - 9 * k, 13 * k, 0, 0, Math.PI * 2); c.fillStyle = crAssombrir(cr.couleurMug, .6); c.fill();
+    c.beginPath(); c.ellipse(cx, top, R, 18 * k, 0, 0, Math.PI * 2); c.lineWidth = 3 * k; c.strokeStyle = "rgba(255,255,255,.7)"; c.stroke();
+    if (zh > 0) anse();
+  }
+}
+
+function crAssombrir(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) * f)), g = Math.min(255, Math.round(((n >> 8) & 255) * f)), b = Math.min(255, Math.round((n & 255) * f));
+  return `rgb(${r},${g},${b})`;
+}
+
+function crMaj() { crConstruireTexture(); crDessiner(); }
+
+function crRemplirChamps() {
+  const d = cr.d[crCle()];
+  $("#crText").value = d.texte; $("#crFont").value = d.font; $("#crTextColor").value = d.couleurTexte;
+  $("#crTextSize").value = d.taille; $("#crTextY").value = d.texteY; $("#crImgSize").value = d.imgTaille; $("#crImgY").value = d.imgY;
+}
+
+function crCouleurs() {
+  const liste = cr.prod === "mug" ? CR_COULEURS_MUG : CR_COULEURS_TSHIRT, act = cr.prod === "mug" ? cr.couleurMug : cr.couleur;
+  $("#crColorLabel").textContent = cr.prod === "mug" ? "Couleur de l'intérieur et de l'anse" : "Couleur du t-shirt";
+  $("#crColors").innerHTML = liste.map(h => `<button type="button" style="--c:${h}" data-c="${h}" aria-label="Couleur ${h}" aria-pressed="${h === act}"></button>`).join("")
+    + `<label class="cr__custom" title="Couleur personnalisée"><input type="color" id="crCustom" value="${act}"><span>+</span></label>`;
+}
+
+function initCreer() {
+  if (!crCan) return;
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  crCan.width = Math.round(360 * dpr); crCan.height = Math.round(460 * dpr);
+  crCouleurs();
+  $("#crMotifs").innerHTML = Object.entries(CR_MOTIFS).map(([k, svg]) => `<button type="button" data-m="${k}" aria-label="${CR_NOMS_MOTIFS[k]}"><svg viewBox="0 0 100 100">${svg}</svg></button>`).join("") + `<button type="button" data-m="" aria-label="Aucune image" class="cr__none">Aucun</button>`;
+  $("#crSizes").innerHTML = CR_TAILLES.map(t => `<label><input type="radio" name="crTaille" value="${t}" ${t === cr.taille ? "checked" : ""}><span>${t}</span></label>`).join("");
+  crRemplirChamps();
+
+  const lier = (id, cle, num) => $(id).addEventListener("input", e => { cr.d[crCle()][cle] = num ? +e.target.value : e.target.value; crMaj(); });
+  lier("#crText", "texte"); lier("#crFont", "font"); lier("#crTextColor", "couleurTexte");
+  lier("#crTextSize", "taille", true); lier("#crTextY", "texteY", true); lier("#crImgSize", "imgTaille", true); lier("#crImgY", "imgY", true);
+
+  $("#crColors").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (cr.prod === "mug") cr.couleurMug = b.dataset.c; else cr.couleur = b.dataset.c;
+    $$("#crColors button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); crMaj();
+  });
+  $("#crColors").addEventListener("input", e => {
+    if (e.target.id !== "crCustom") return;
+    if (cr.prod === "mug") cr.couleurMug = e.target.value; else cr.couleur = e.target.value;
+    $$("#crColors button").forEach(x => x.setAttribute("aria-pressed", "false")); crMaj();
+  });
+
+  $("#crMotifs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = cr.d[crCle()];
+    if (!b.dataset.m) { d.img = null; d.imgNom = ""; crMaj(); return; }
+    const im = new Image();
+    im.onload = () => { d.img = im; d.imgNom = `motif ${CR_NOMS_MOTIFS[b.dataset.m]}`; crMaj(); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">${CR_MOTIFS[b.dataset.m]}</svg>`);
+  });
+  $("#crFile").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const lecteur = new FileReader();
+    lecteur.onload = () => { const im = new Image(); im.onload = () => { const d = cr.d[crCle()]; d.img = im; d.imgNom = `image « ${f.name} »`; crMaj(); }; im.src = lecteur.result; };
+    lecteur.readAsDataURL(f); e.target.value = "";
+  });
+
+  const versRot = (cible) => { cr.vise = cible; cr.auto = false; $("#crSpin").setAttribute("aria-pressed", "false"); };
+  $$(".cr__tabs button").forEach(b => b.addEventListener("click", () => {
+    cr.prod = b.dataset.prod;
+    $$(".cr__tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    $("#crSides").hidden = cr.prod === "mug"; $("#crSizesBox").hidden = cr.prod === "mug"; $("#crFace").hidden = cr.prod === "mug";
+    $("#crTextColor").value = cr.d[crCle()].couleurTexte;
+    crCouleurs(); crRemplirChamps(); crMaj();
+  }));
+  $$("#crSides button").forEach(b => b.addEventListener("click", () => {
+    cr.side = b.dataset.side;
+    $$("#crSides button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    crRemplirChamps(); versRot(cr.side === "dos" ? Math.PI : 0);
+  }));
+  $("#crFace").addEventListener("click", () => {
+    const dos = Math.cos(cr.rot) > 0;
+    versRot(dos ? Math.PI : 0); $("#crFace").textContent = dos ? "Voir le devant" : "Voir le dos";
+  });
+  $("#crSpin").addEventListener("click", () => { cr.auto = !cr.auto; cr.vise = null; $("#crSpin").setAttribute("aria-pressed", String(cr.auto)); });
+  $("#crLeft").addEventListener("click", () => versRot(cr.rot - Math.PI / 4));
+  $("#crRight").addEventListener("click", () => versRot(cr.rot + Math.PI / 4));
+
+  // glisser pour tourner
+  let x0 = null, r0 = 0;
+  crCan.addEventListener("pointerdown", e => { x0 = e.clientX; r0 = cr.rot; cr.auto = false; cr.vise = null; $("#crSpin").setAttribute("aria-pressed", "false"); crCan.setPointerCapture(e.pointerId); });
+  crCan.addEventListener("pointermove", e => { if (x0 === null) return; cr.rot = r0 + (e.clientX - x0) / 90; crDessiner(); });
+  crCan.addEventListener("pointerup", () => { x0 = null; });
+  crCan.addEventListener("pointercancel", () => { x0 = null; });
+
+  // animation (seulement si l'atelier est visible)
+  let visible = false;
+  new IntersectionObserver(l => { visible = l[0].isIntersecting; }).observe(crCan);
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduit) cr.auto = false, $("#crSpin").setAttribute("aria-pressed", "false");
+  let avant = performance.now();
+  const boucle = t => {
+    const dt = Math.min(50, t - avant); avant = t;
+    if (visible) {
+      if (cr.auto) { cr.rot += dt * 0.0007; crDessiner(); }
+      else if (cr.vise !== null) {
+        let diff = cr.vise - cr.rot; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        if (Math.abs(diff) < 0.01) { cr.rot = cr.vise; cr.vise = null; } else cr.rot += diff * Math.min(1, dt * 0.008);
+        crDessiner();
+      }
+    }
+    requestAnimationFrame(boucle);
+  };
+  requestAnimationFrame(boucle);
+
+  $("#crDownload").addEventListener("click", e => {
+    try { e.currentTarget.href = crCan.toDataURL("image/png"); } catch (err) { e.preventDefault(); }
+  });
+  $("#crOrder").addEventListener("click", () => {
+    const desc = (nom, d) => {
+      const p = [];
+      if (d.texte) p.push(`texte « ${d.texte} » (police ${$("#crFont").querySelector(`option[value="${d.font}"]`).textContent.toLowerCase()}, couleur ${d.couleurTexte})`);
+      if (d.imgNom) p.push(d.imgNom);
+      return p.length ? `${nom} : ${p.join(", ")}` : "";
+    };
+    const qte = +$("#crQty").value || 1;
+    let produit, idee;
+    if (cr.prod === "mug") {
+      produit = "Mug personnalisé";
+      idee = [`Mug intérieur et anse couleur ${cr.couleurMug}`, desc("Design", cr.d.mug)].filter(Boolean).join(". ");
+    } else {
+      cr.taille = ($('input[name="crTaille"]:checked') || {}).value || "M";
+      produit = "T-shirt personnalisé";
+      idee = [`T-shirt couleur ${cr.couleur}, taille ${cr.taille}`, desc("Devant", cr.d.devant), desc("Dos", cr.d.dos)].filter(Boolean).join(". ");
+    }
+    const f = $("#devisForm");
+    f.quantite.value = qte;
+    preremplir(produit, "", idee + ". (Créé avec l'atelier 3D du site)", cr.prod === "mug" ? "Sublimation" : "Impression DTF");
+  });
+
+  crMaj();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(crMaj);
+}
+
 /* ---------- Accueil : prénoms qui changent ---------- */
 function accueil() {
   const noms = ["Léa", "Noah", "Mamie", "Emma", "Papa", "Zoé", "Team", "Hugo"];
@@ -606,6 +896,7 @@ document.addEventListener("DOMContentLoaded", () => {
   choix();
   remises();
   initEssai();
+  initCreer();
   accueil();
   compteurs();
   formulaire();

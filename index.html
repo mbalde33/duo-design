@@ -30,6 +30,7 @@
         <span class="brand__name">Duo Design</span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#creer">Créer en 3D</a>
         <a href="#essayer">Essayer</a>
         <a href="#techniques">Techniques</a>
         <a href="#creations">Réalisations</a>
@@ -117,6 +118,88 @@
             <p class="studio__info" id="tryInfo"></p>
             <button class="btn btn--pink btn--lg btn--full" id="tryOrder">Je veux celui-là !</button>
             <p class="small">Aperçu indicatif : le rendu final vous est envoyé en maquette avant fabrication.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CRÉER (T-SHIRT & MUG 3D) ===== -->
+    <section class="sec sec--soft" id="creer">
+      <div class="wrap">
+        <div class="head">
+          <p class="hand hand--pink">Atelier de création 3D</p>
+          <h2>Créez votre t&#8209;shirt ou votre mug.</h2>
+          <p>Choisissez la couleur, ajoutez un texte, votre logo ou votre photo, et faites tourner le modèle en 3D avec le doigt.</p>
+        </div>
+
+        <div class="cr">
+          <div class="cr__view">
+            <div class="cr__tabs" role="tablist" aria-label="Produit">
+              <button type="button" role="tab" data-prod="tshirt" aria-selected="true">T-shirt</button>
+              <button type="button" role="tab" data-prod="mug" aria-selected="false">Mug</button>
+            </div>
+            <canvas id="cr3d" width="360" height="460" aria-label="Aperçu 3D de votre création, faites glisser pour tourner"></canvas>
+            <div class="cr__ctrl">
+              <button type="button" class="cr__round" id="crLeft" aria-label="Tourner à gauche">↺</button>
+              <button type="button" class="cr__pill" id="crSpin" aria-pressed="true">Rotation auto</button>
+              <button type="button" class="cr__pill" id="crFace">Voir le dos</button>
+              <button type="button" class="cr__round" id="crRight" aria-label="Tourner à droite">↻</button>
+            </div>
+            <p class="small cr__hint">Glissez sur le modèle pour le faire tourner.</p>
+          </div>
+
+          <div class="cr__panel">
+            <div class="cr__sides" id="crSides" role="tablist" aria-label="Côté à personnaliser">
+              <button type="button" data-side="devant" aria-selected="true">Devant</button>
+              <button type="button" data-side="dos" aria-selected="false">Dos</button>
+            </div>
+
+            <div class="fld">
+              <span id="crColorLabel">Couleur du t-shirt</span>
+              <div class="cr__colors" id="crColors"></div>
+            </div>
+
+            <label class="fld"><span>Votre texte</span><input type="text" id="crText" maxlength="30" placeholder="Prénom, slogan, date…"></label>
+            <div class="row">
+              <label class="fld"><span>Police</span>
+                <select id="crFont">
+                  <option value="Caveat">Manuscrite</option>
+                  <option value="Archivo Black">Moderne</option>
+                  <option value="Playfair Display">Élégante</option>
+                  <option value="Great Vibes">Calligraphie</option>
+                </select>
+              </label>
+              <label class="fld"><span>Couleur du texte</span><input type="color" id="crTextColor" value="#1f1b14"></label>
+            </div>
+            <div class="row">
+              <label class="fld"><span>Taille du texte</span><input type="range" id="crTextSize" min="20" max="110" value="56"></label>
+              <label class="fld"><span>Hauteur du texte</span><input type="range" id="crTextY" min="0" max="100" value="72"></label>
+            </div>
+
+            <div class="fld">
+              <span>Motif ou image</span>
+              <div class="cr__motifs" id="crMotifs"></div>
+              <label class="btn btn--line cr__upload">
+                <input type="file" id="crFile" accept="image/*">
+                Ajouter mon logo ou ma photo
+              </label>
+            </div>
+            <div class="row">
+              <label class="fld"><span>Taille de l'image</span><input type="range" id="crImgSize" min="15" max="100" value="55"></label>
+              <label class="fld"><span>Hauteur de l'image</span><input type="range" id="crImgY" min="0" max="100" value="38"></label>
+            </div>
+
+            <div class="fld" id="crSizesBox">
+              <span>Taille du vêtement</span>
+              <div class="chips" id="crSizes"></div>
+            </div>
+            <label class="fld"><span>Quantité</span><input type="number" id="crQty" min="1" value="1" inputmode="numeric"></label>
+
+            <div class="cr__actions">
+              <button type="button" class="btn btn--pink btn--lg btn--full" id="crOrder">Commander cette création</button>
+              <a class="btn btn--line btn--full" id="crDownload" href="#" download="ma-creation-duo-design.png">Télécharger l'aperçu</a>
+            </div>
+            <p class="small">Aperçu indicatif. Vous recevez une maquette exacte avant fabrication. Votre image n'est pas envoyée automatiquement : joignez-la dans la conversation WhatsApp.</p>
           </div>
         </div>
       </div>
@@ -391,7 +474,7 @@
     <div class="wrap foot__in">
       <a href="#accueil" class="brand"><span class="brand__badge"><img src="assets/logo.webp" alt="Duo Design" width="40" height="40" loading="lazy"></span><span class="brand__name">Duo Design</span></a>
       <nav class="foot__nav" aria-label="Liens du pied de page">
-        <a href="#essayer">Essayer</a><a href="#creations">Réalisations</a><a href="#entreprises">Entreprises</a><a href="#offres">Offres</a><a href="#paiement">Paiement</a><a href="#devis">Devis</a><a href="cgv.html">CGV</a><a href="#" id="openLegal">Mentions légales</a>
+        <a href="#creer">Créer en 3D</a><a href="#essayer">Essayer</a><a href="#creations">Réalisations</a><a href="#entreprises">Entreprises</a><a href="#offres">Offres</a><a href="#paiement">Paiement</a><a href="#devis">Devis</a><a href="cgv.html">CGV</a><a href="#" id="openLegal">Mentions légales</a>
       </nav>
       <p>© <span id="year"></span> Duo Design · Aigle, Suisse</p>
     </div>
