@@ -822,3 +822,51 @@ body.page main > .sec:first-child { padding-top: calc(var(--top-h) + 3.5rem); }
 .go__card i { font-style: normal; font-weight: 700; color: var(--choco); margin-top: .3rem; }
 @media (max-width: 1000px) { .go { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 460px) { .go { gap: .7rem; } .go__card span { padding: .8rem; } .go__card small { font-size: .85rem; } }
+
+/* ===== PAGE D'INTRODUCTION (notre histoire) ===== */
+.intro { background: var(--vert-3); }
+.in-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 3rem 0 4rem; color: #fff; overflow: hidden;
+  background: linear-gradient(rgba(70, 38, 18, .72), rgba(70, 38, 18, .86)), url("../assets/galerie/atelier.webp") center / cover; }
+.in-hero__deco { position: absolute; inset: auto -10% -60px; height: 120px; background: var(--vert-3); border-radius: 50% 50% 0 0; }
+.in-hero__in { position: relative; display: flex; flex-direction: column; align-items: center; }
+.in-logo { display: grid; place-items: center; width: clamp(130px, 22vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #1a120c; box-shadow: 0 0 0 6px rgba(200, 231, 197, .5), 0 20px 50px rgba(0, 0, 0, .35); overflow: hidden; animation: in-pop .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+.in-logo img { width: 100%; height: 100%; object-fit: cover; }
+.in-kicker { margin: 1.4rem 0 .3rem; font-family: "Caveat", cursive; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--vert); animation: in-up .8s .2s both; }
+.in-hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 6.5vw, 4.6rem); line-height: 1.05; animation: in-up .8s .35s both; }
+.in-hero h1 span { color: var(--vert); font-style: italic; }
+.in-lead { margin: 1rem 0 0; font-size: clamp(1.05rem, 2.2vw, 1.3rem); opacity: .92; animation: in-up .8s .5s both; }
+.in-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; animation: in-up .8s .65s both; }
+.in-hero .in-btn-clair { color: #fff; border-color: rgba(255, 255, 255, .7); background: transparent; }
+@keyframes in-pop { from { transform: scale(.4) rotate(-20deg); opacity: 0; } }
+@keyframes in-up { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .in-logo, .in-kicker, .in-hero h1, .in-lead, .in-actions { animation: none; } }
+
+.in-story { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.in-story--rev { background: #fff; }
+.in-story__in { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.8rem, 5vw, 4rem); align-items: center; }
+.in-story--rev .in-story__in { grid-template-columns: 1.1fr 1fr; }
+.in-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 50px rgba(80, 45, 20, .22); border: 6px solid #fff; }
+.in-txt h2 { margin: .2rem 0 1rem; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+.in-txt p { font-size: 1.1rem; line-height: 1.7; margin: 0 0 1rem; }
+.in-fou { font-weight: 700; color: var(--choco); font-size: 1.25rem !important; }
+
+.in-metiers { padding: clamp(3.5rem, 8vw, 5.5rem) 0; background: var(--choco); color: #fff; }
+.in-center { text-align: center; color: #fff; margin: 0 0 2.2rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.in-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.in-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; padding: 1.6rem 1rem; border-radius: 24px; background: var(--vert-3); color: var(--ink); box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.in-card span { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: var(--vert); font-size: 2rem; margin-bottom: .3rem; }
+.in-card b { font-size: 1.05rem; }
+.in-card small { color: var(--choco); font-size: .95rem; }
+
+.in-fin { padding: clamp(4rem, 9vw, 6.5rem) 0; text-align: center; background: var(--vert); }
+.in-slogan { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.15; color: var(--ink); }
+.in-sign { margin: 1.2rem 0 0; font-family: "Caveat", cursive; font-size: clamp(1.5rem, 3.5vw, 2rem); color: var(--choco); }
+.in-fin .in-actions { animation: none; }
+
+@media (max-width: 1000px) { .in-grid { grid-template-columns: repeat(2, 1fr); } .in-grid .in-card:last-child { grid-column: 1 / -1; } }
+@media (max-width: 800px) {
+  .in-story__in, .in-story--rev .in-story__in { grid-template-columns: 1fr; }
+  .in-story--rev .in-photo { order: -1; }
+  .in-photo img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) { .in-grid { gap: .7rem; } .in-card { padding: 1.2rem .6rem; } .in-actions .btn { width: 100%; } }
