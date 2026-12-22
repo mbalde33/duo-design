@@ -789,3 +789,36 @@ body { background: var(--vert); }
 .cr__tabs--all button { padding: .35rem .9rem; font-size: .92rem; }
 .cr__tabs--all button[aria-pressed="true"] { background: var(--choco); color: #fff; }
 #essayer .studio[hidden], #cr3dBox[hidden] { display: none !important; }
+
+/* ===== SITE EN PLUSIEURS PAGES ===== */
+body.page main > .sec:first-child { padding-top: calc(var(--top-h) + 3.5rem); }
+.nav a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); }
+@media (max-width: 1180px) { .nav a[aria-current="page"]:not(.btn) { color: var(--vert) !important; font-weight: 700; } }
+.foot__nav a[aria-current="page"] { font-weight: 700; }
+
+/* Notre histoire (accueil) */
+.story { background: #fff; }
+.story__in { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.story__txt h2 { margin: .2rem 0 1rem; }
+.story__txt p { margin: 0 0 .9rem; font-size: 1.06rem; line-height: 1.65; }
+.story__fou { font-weight: 700; color: var(--choco); font-size: 1.15rem !important; }
+.story__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.story__list li { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 20px; background: var(--vert-3); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+.story__list span { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--vert); font-size: 1.6rem; }
+.story__list b { display: block; color: var(--ink); }
+.story__list small { color: var(--choco); font-size: .95rem; }
+.story__fin { text-align: center; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.story__slogan { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.2rem); color: var(--ink); margin: 0 0 .4rem; }
+@media (max-width: 900px) { .story__in { grid-template-columns: 1fr; } }
+
+/* Cartes vers les pages */
+.go { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.go__card { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.go__card:hover { transform: translateY(-4px); }
+.go__card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.go__card span { display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
+.go__card b { font-size: 1.1rem; }
+.go__card small { color: #5d4637; line-height: 1.45; flex: 1; }
+.go__card i { font-style: normal; font-weight: 700; color: var(--choco); margin-top: .3rem; }
+@media (max-width: 1000px) { .go { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .go { gap: .7rem; } .go__card span { padding: .8rem; } .go__card small { font-size: .85rem; } }

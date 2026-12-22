@@ -25,19 +25,20 @@
   <!-- ===== EN-TÊTE ===== -->
   <header class="top" id="top">
     <div class="wrap top__in">
-      <a href="#accueil" class="brand" aria-label="Duo Design – accueil">
+      <a href="index.html" class="brand" aria-label="Duo Design – accueil">
         <span class="brand__badge"><img src="assets/logo.webp" alt="Logo Duo Design" width="52" height="52"></span>
         <span class="brand__name">Duo Design</span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="#essayer">Essayer</a>
-        <a href="#techniques">Techniques</a>
-        <a href="#creations">Réalisations</a>
-        <a href="#entreprises">Entreprises</a>
-        <a href="#offres">Offres</a>
-        <a href="#paiement">Paiement</a>
-        <a href="#faq">FAQ</a>
-        <a href="#devis" class="btn btn--ink">Devis gratuit</a>
+        <a href="index.html">Accueil</a>
+        <a href="essayer.html">Essayer</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="realisations.html">Réalisations</a>
+        <a href="entreprises.html">Entreprises</a>
+        <a href="offres.html">Offres</a>
+        <a href="paiement.html">Paiement</a>
+        <a href="faq.html">FAQ</a>
+        <a href="devis.html" class="btn btn--ink">Devis gratuit</a>
       </nav>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
@@ -53,8 +54,8 @@
           <h1>Vos idées,<br>gravées <span class="hl">pour de vrai.</span></h1>
           <p class="lead">Gravure laser, impression DTF et sublimation : un prénom, une photo, un logo… et votre objet devient unique. Pour offrir, décorer ou se faire plaisir.</p>
           <div class="actions">
-            <a href="#essayer" class="btn btn--pink btn--lg">Essayer avec mon prénom</a>
-            <a href="#devis" class="btn btn--line btn--lg">Demander un devis</a>
+            <a href="essayer.html" class="btn btn--pink btn--lg">Essayer avec mon prénom</a>
+            <a href="devis.html" class="btn btn--line btn--lg">Demander un devis</a>
           </div>
           <ul class="mini">
             <li>Dès 1 pièce</li>
@@ -75,145 +76,55 @@
       </div>
     </section>
 
+    <!-- ===== HISTOIRE ===== -->
+    <section class="sec story" id="histoire">
+      <div class="wrap story__in">
+        <div class="story__txt rv">
+          <p class="hand hand--pink">Bienvenue chez Duo Design 🇨🇭</p>
+          <h2>Vos idées, notre créativité, votre style !</h2>
+          <p>Chez Duo Design, on aime les belles choses, les idées originales et surtout les projets qui sortent de l’ordinaire. Parce que la vie est trop courte pour avoir la même tasse que son voisin ! 😉</p>
+          <p>Installés à Aigle, au cœur du Chablais suisse, nous donnons vie à vos envies grâce à notre savoir-faire et à notre passion pour la personnalisation.</p>
+          <p>Un anniversaire, un mariage, une entreprise à faire rayonner ou simplement une envie de vous faire plaisir ? Toutes les occasions sont bonnes pour créer quelque chose d’unique.</p>
+          <p>Chez nous, chaque création est réalisée avec passion, précision, une bonne dose de créativité et probablement quelques cafés de trop ! ☕</p>
+          <p class="story__fou">Vous avez une idée ? Même complètement folle ? On adore déjà !</p>
+        </div>
+        <ul class="story__list">
+          <li class="rv"><span>👕</span><div><b>Textiles personnalisés</b><small>Affichez votre personnalité.</small></div></li>
+          <li class="rv"><span>🔥</span><div><b>Gravure laser</b><small>Laissez votre empreinte.</small></div></li>
+          <li class="rv"><span>🎁</span><div><b>Cadeaux uniques</b><small>Faites plaisir autrement.</small></div></li>
+          <li class="rv"><span>✨</span><div><b>Décoration et événementiel</b><small>Rendez chaque moment inoubliable.</small></div></li>
+          <li class="rv"><span>💼</span><div><b>Communication professionnelle</b><small>Donnez du caractère à votre entreprise.</small></div></li>
+        </ul>
+      </div>
+      <div class="wrap story__fin rv">
+        <p class="story__slogan">Osez l’originalité. Créez la différence. Soyez vous-même.</p>
+        <p class="hand hand--ink">Duo Design – L’art de personnaliser votre quotidien. 🇨🇭</p>
+      </div>
+    </section>
+
     <!-- ===== BANDEAU ===== -->
     <div class="bands" aria-hidden="true">
       <div class="band band--pink"><div class="band__track band__track--rev" id="bandTrack2"></div></div>
       <div class="band"><div class="band__track" id="bandTrack"></div></div>
     </div>
 
-    <!-- ===== ESSAYER ===== -->
-    <section class="sec sec--try" id="essayer">
+    <!-- ===== DÉCOUVRIR ===== -->
+    <section class="sec sec--soft" id="decouvrir">
       <div class="wrap">
         <div class="head">
-          <p class="hand hand--ink">Essayez tout de suite</p>
-          <h2>Écrivez un prénom, choisissez un objet.</h2>
-          <p>Voyez en direct à quoi peut ressembler votre création. Le t-shirt et le mug s'affichent en 3D : faites-les tourner avec le doigt. Quand ça vous plaît, un clic et on prépare votre devis.</p>
+          <p class="hand hand--ink">Par où commencer ?</p>
+          <h2>Tout l’univers Duo Design.</h2>
         </div>
-
-        <div class="studio">
-          <div class="studio__stage" id="stage" aria-live="polite"></div>
-
-          <div class="studio__panel">
-            <label class="fld">
-              <span>Texte à personnaliser</span>
-              <input type="text" id="tryText" maxlength="18" value="Margaux" autocomplete="off">
-            </label>
-
-            <div class="fld">
-              <span>Objet</span>
-              <div class="pick" id="pickProduct"></div>
-            </div>
-
-            <div class="fld">
-              <span>Style d'écriture</span>
-              <div class="pick" id="pickFont"></div>
-            </div>
-
-            <div class="fld">
-              <span>Couleur du texte</span>
-              <div class="swatches" id="pickColor"></div>
-            </div>
-
-            <p class="studio__info" id="tryInfo"></p>
-            <button class="btn btn--pink btn--lg btn--full" id="tryOrder">Je veux celui-là !</button>
-            <p class="small">Aperçu indicatif : le rendu final vous est envoyé en maquette avant fabrication.</p>
-          </div>
+        <div class="go">
+          <a class="go__card rv" href="essayer.html"><img src="assets/galerie/tshirt-perso.webp" alt="" loading="lazy"><span><b>Essayer en direct</b><small>Votre prénom sur une gourde, une plaque, un mug ou un t-shirt en 3D.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="techniques.html"><img src="assets/galerie/atelier.webp" alt="" loading="lazy"><span><b>Nos techniques</b><small>Gravure laser, impression DTF et sublimation expliquées simplement.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="realisations.html"><img src="assets/galerie/gravure-collection.webp" alt="" loading="lazy"><span><b>Nos réalisations</b><small>Plus de 80 créations faites à l’atelier, à copier ou à adapter.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="entreprises.html"><img src="assets/galerie/polo-noir.webp" alt="" loading="lazy"><span><b>Entreprises</b><small>Tenues, cadeaux clients et objets au logo de votre société.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="offres.html"><img src="assets/galerie/objets-cadeaux.webp" alt="" loading="lazy"><span><b>Remises et offres</b><small>Prix dégressifs, offres de fidélité et tarifs associations.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="paiement.html"><img src="assets/galerie/vitrine.webp" alt="" loading="lazy"><span><b>Paiement</b><small>TWINT, virement ou espèces au retrait, simple et sûr.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="faq.html"><img src="assets/galerie/boutique.webp" alt="" loading="lazy"><span><b>Questions fréquentes</b><small>Délais, livraison, retours : toutes les réponses.</small><i>Voir la page →</i></span></a>
+          <a class="go__card rv" href="devis.html"><img src="assets/galerie/presse-mug.webp" alt="" loading="lazy"><span><b>Devis gratuit</b><small>Décrivez votre idée, on vous répond sous 24 h sur WhatsApp.</small><i>Voir la page →</i></span></a>
         </div>
-
-        <div class="cr" id="cr3dBox" hidden>
-          <div class="cr__view">
-            <div class="cr__tabs cr__tabs--all" id="crTabs" aria-label="Objet"></div>
-            <canvas id="cr3d" width="360" height="460" aria-label="Aperçu 3D de votre création, faites glisser pour tourner"></canvas>
-            <div class="cr__ctrl">
-              <button type="button" class="cr__round" id="crLeft" aria-label="Tourner à gauche">↺</button>
-              <button type="button" class="cr__pill" id="crSpin" aria-pressed="true">Rotation auto</button>
-              <button type="button" class="cr__pill" id="crFace">Voir le dos</button>
-              <button type="button" class="cr__round" id="crRight" aria-label="Tourner à droite">↻</button>
-            </div>
-            <p class="small cr__hint">Glissez sur le modèle pour le faire tourner.</p>
-          </div>
-
-          <div class="cr__panel">
-            <div class="cr__sides" id="crSides" role="tablist" aria-label="Côté à personnaliser">
-              <button type="button" data-side="devant" aria-selected="true">Devant</button>
-              <button type="button" data-side="dos" aria-selected="false">Dos</button>
-            </div>
-
-            <div class="fld">
-              <span id="crColorLabel">Couleur du t-shirt</span>
-              <div class="cr__colors" id="crColors"></div>
-            </div>
-
-            <label class="fld"><span>Votre texte</span><input type="text" id="crText" maxlength="30" placeholder="Prénom, slogan, date…"></label>
-            <div class="row">
-              <label class="fld"><span>Police</span>
-                <select id="crFont">
-                  <option value="Caveat">Manuscrite</option>
-                  <option value="Archivo Black">Moderne</option>
-                  <option value="Playfair Display">Élégante</option>
-                  <option value="Great Vibes">Calligraphie</option>
-                </select>
-              </label>
-              <label class="fld"><span>Couleur du texte</span><input type="color" id="crTextColor" value="#1f1b14"></label>
-            </div>
-            <div class="row">
-              <label class="fld"><span>Taille du texte</span><input type="range" id="crTextSize" min="20" max="110" value="56"></label>
-              <label class="fld"><span>Hauteur du texte</span><input type="range" id="crTextY" min="0" max="100" value="72"></label>
-            </div>
-
-            <div class="fld">
-              <span>Motif ou image</span>
-              <div class="cr__motifs" id="crMotifs"></div>
-              <label class="btn btn--line cr__upload">
-                <input type="file" id="crFile" accept="image/*">
-                Ajouter mon logo ou ma photo
-              </label>
-            </div>
-            <div class="row">
-              <label class="fld"><span>Taille de l'image</span><input type="range" id="crImgSize" min="15" max="100" value="55"></label>
-              <label class="fld"><span>Hauteur de l'image</span><input type="range" id="crImgY" min="0" max="100" value="38"></label>
-            </div>
-
-            <div class="fld" id="crSizesBox">
-              <span>Taille du vêtement</span>
-              <div class="chips" id="crSizes"></div>
-            </div>
-            <label class="fld"><span>Quantité</span><input type="number" id="crQty" min="1" value="1" inputmode="numeric"></label>
-
-            <div class="cr__actions">
-              <button type="button" class="btn btn--pink btn--lg btn--full" id="crOrder">Commander cette création</button>
-              <a class="btn btn--line btn--full" id="crDownload" href="#" download="ma-creation-duo-design.png">Télécharger l'aperçu</a>
-            </div>
-            <p class="small">Aperçu indicatif. Vous recevez une maquette exacte avant fabrication. Votre image n'est pas envoyée automatiquement : joignez-la dans la conversation WhatsApp.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CRÉER (T-SHIRT & MUG 3D) ===== -->
-
-    <!-- ===== TECHNIQUES ===== -->
-    <section class="sec" id="techniques">
-      <div class="wrap">
-        <div class="head">
-          <p class="hand hand--pink">Notre savoir-faire</p>
-          <h2>Quatre façons de rendre un objet unique.</h2>
-        </div>
-        <div class="tech" id="techGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===== CRÉATIONS ===== -->
-    <section class="sec sec--sun" id="creations">
-      <div class="wrap">
-        <div class="head">
-          <p class="hand hand--ink">Nos réalisations</p>
-          <h2>Ce que l'on crée pour vous.</h2>
-          <p>Choisissez une catégorie, touchez une photo pour l'agrandir, puis demandez la même en un clic.</p>
-        </div>
-        <div class="filters" id="filters" role="tablist" aria-label="Filtrer les réalisations"></div>
-        <div class="gal" id="grid"></div>
-        <div class="gal__more"><button type="button" class="btn btn--line btn--lg" id="more">Voir plus</button></div>
       </div>
     </section>
 
@@ -225,31 +136,6 @@
           <h2>Une occasion ? Une création.</h2>
         </div>
         <div class="occ" id="occGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===== ENTREPRISES ===== -->
-    <section class="sec sec--ink" id="entreprises">
-      <div class="wrap pro">
-        <div>
-          <p class="hand hand--sun">Entreprises, clubs & événements</p>
-          <h2>Votre logo, partout où on vous voit.</h2>
-          <p class="lead lead--light">Commerces, restaurants, clubs sportifs, associations, organisateurs : nous personnalisons vos supports à votre image, en petite comme en moyenne série.</p>
-          <ul class="checks">
-            <li>T-shirts d'équipe et tenues de travail avec votre logo</li>
-            <li>Cadeaux clients et cadeaux d'équipe gravés</li>
-            <li>Plaques, présentoirs et signalétique en bois ou plexiglas</li>
-            <li>Goodies pour salons, mariages et soirées</li>
-            <li>Tarifs dégressifs selon les quantités</li>
-          </ul>
-          <a href="#devis" class="btn btn--sun btn--lg" data-preset="Commande entreprise / événement" data-occasion="Entreprise">Demander un devis entreprise</a>
-        </div>
-        <div class="stats">
-          <div class="stat stat--sun"><strong>1</strong><span>pièce minimum, même pour les pros</span></div>
-          <div class="stat stat--pink"><strong>3</strong><span>techniques de personnalisation</span></div>
-          <div class="stat stat--teal"><strong data-count="24" data-suffix=" h">24 h</strong><span>pour recevoir votre devis</span></div>
-          <div class="stat stat--white"><strong>∞</strong><span>idées possibles, rien d'imposé</span></div>
-        </div>
       </div>
     </section>
 
@@ -269,177 +155,6 @@
       </div>
     </section>
 
-    <!-- ===== PAIEMENT ===== -->
-    <section class="sec sec--soft" id="paiement">
-      <div class="wrap">
-        <div class="head">
-          <p class="hand hand--pink">Moyens de paiement</p>
-          <h2>Payez comme vous préférez.</h2>
-        </div>
-        <div class="pay">
-          <div class="pay__card rv" style="--bg:#ffe1ec">
-            <span class="pay__ico">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/><path d="M19 18l4 4 7-8"/></svg>
-            </span>
-            <h3>TWINT</h3>
-            <p>Simple et rapide, directement depuis votre téléphone.</p>
-          </div>
-          <div class="pay__card rv" style="--bg:#d8f7f2">
-            <span class="pay__ico">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L24 6l18 12"/><path d="M6 18h36"/><path d="M11 22v14M19 22v14M29 22v14M37 22v14"/><path d="M6 40h36"/></svg>
-            </span>
-            <h3>Virement bancaire</h3>
-            <p>Les coordonnées bancaires vous sont envoyées avec le devis.</p>
-          </div>
-          <div class="pay__card rv" style="--bg:#fff3c4">
-            <span class="pay__ico">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M10 18v0M38 30v0"/></svg>
-            </span>
-            <h3>Espèces</h3>
-            <p>Lors du retrait de votre commande à l'atelier.</p>
-          </div>
-        </div>
-        <div class="pay__note rv">
-          <p><b>Commandes personnalisées :</b> un acompte de 30 % est demandé à la validation de la commande. Le solde de 70 % est à régler avant l'expédition ou lors du retrait. <a href="cgv.html">Voir nos conditions générales de vente</a>.</p>
-          <p class="hand hand--pink">Merci pour votre confiance et votre commande chez Duo Design !</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== REMISES ===== -->
-    <section class="sec sec--sun" id="offres">
-      <div class="wrap">
-        <div class="head">
-          <p class="hand hand--ink">Remises et offres</p>
-          <h2>On aime récompenser la fidélité.</h2>
-        </div>
-        <div class="deals" id="dealsGrid"></div>
-        <p class="deals__note">Les remises ne sont pas cumulables, sauf indication contraire. Pour un tarif personnalisé, <a href="#devis">contactez-nous directement</a>.</p>
-      </div>
-    </section>
-
-    <!-- ===== DEVIS / COMMANDE ===== -->
-    <section class="sec sec--pink" id="devis">
-      <div class="wrap devis">
-        <div class="devis__txt">
-          <p class="hand hand--white">Devis gratuit</p>
-          <h2>Racontez-nous votre idée.</h2>
-          <p>Afin de vous proposer une création qui corresponde parfaitement à vos attentes, donnez-nous le maximum d'informations. Votre demande s'ouvre ensuite dans WhatsApp, déjà rédigée.</p>
-
-          <div class="infos">
-            <h3>Pour toute commande personnalisée, précisez :</h3>
-            <ul>
-              <li>Vos nom, prénom, e-mail et téléphone</li>
-              <li>Le produit et la quantité désirée</li>
-              <li>Les dimensions, si nécessaire</li>
-              <li>Les couleurs et le style recherchés</li>
-              <li>Le texte, prénom, date ou message</li>
-              <li>Les photos, logos ou images à intégrer</li>
-              <li>Vos préférences particulières</li>
-              <li>Votre date souhaitée de réception</li>
-            </ul>
-          </div>
-
-          <div class="infos infos--light">
-            <h3>Avant validation</h3>
-            <p>Un aperçu pourra vous être proposé pour validation lorsque cela est nécessaire.</p>
-            <h3>Une demande particulière ?</h3>
-            <p>Une idée précise ou un projet original ? Donnez-nous le plus de détails possible : nous étudierons votre demande pour vous proposer une solution adaptée.</p>
-          </div>
-
-          <p class="hand hand--white">Chaque création est pensée pour vous et avec vous !</p>
-          <p class="devis__alt">Pas de WhatsApp ? <a href="#" id="mailLink">Envoyez-nous un e-mail</a> à <span data-email-text></span></p>
-        </div>
-
-        <form class="form" id="devisForm" novalidate>
-          <fieldset class="part">
-            <legend><b>1</b> Vous</legend>
-            <div class="row">
-              <label class="fld"><span>Prénom *</span><input type="text" name="prenom" required autocomplete="given-name" placeholder="Sophie"></label>
-              <label class="fld"><span>Nom</span><input type="text" name="nom" autocomplete="family-name" placeholder="Martin"></label>
-            </div>
-            <div class="row">
-              <label class="fld"><span>E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="sophie@exemple.ch"></label>
-              <label class="fld"><span>Téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+41 79 000 00 00"></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="part">
-            <legend><b>2</b> Votre création</legend>
-            <label class="fld"><span>Produit souhaité *</span><input type="text" name="produit" required list="produits" placeholder="Gourde gravée, t-shirt, plaque en bois…"><datalist id="produits"></datalist></label>
-            <div class="row">
-              <label class="fld"><span>Quantité</span><input type="number" name="quantite" min="1" value="1" inputmode="numeric"></label>
-              <label class="fld"><span>Dimensions (si besoin)</span><input type="text" name="dimensions" placeholder="30 × 20 cm"></label>
-            </div>
-            <div class="fld"><span>Technique</span>
-              <div class="chips">
-                <label><input type="radio" name="technique" value="Gravure laser"><span>Gravure laser</span></label>
-                <label><input type="radio" name="technique" value="Impression DTF"><span>Impression DTF</span></label>
-                <label><input type="radio" name="technique" value="Sublimation"><span>Sublimation</span></label>
-                <label><input type="radio" name="technique" value="Conseillez-moi" checked><span>Conseillez-moi</span></label>
-              </div>
-            </div>
-            <div class="fld"><span>Type de personnalisation</span><div class="chips" data-chips="perso"></div></div>
-            <label class="fld"><span>Texte, prénom, date ou message *</span><textarea name="message" rows="3" required placeholder="« Margaux » en lettres dorées avec une petite étoile."></textarea></label>
-          </fieldset>
-
-          <fieldset class="part">
-            <legend><b>3</b> Vos préférences</legend>
-            <div class="fld"><span>Style préféré</span><div class="chips" data-chips="style"></div></div>
-            <div class="fld"><span>Couleurs favorites</span><div class="chips" data-chips="couleurs"></div></div>
-            <div class="fld"><span>Finition souhaitée</span><div class="chips" data-chips="finition"></div></div>
-            <label class="fld"><span>Occasion</span>
-              <select name="occasion">
-                <option value="">Choisir…</option>
-                <option>Anniversaire</option><option>Mariage</option><option>Naissance</option><option>Baptême</option><option>Fête</option><option>Noël</option>
-                <option>Entreprise</option><option>Pour faire plaisir</option><option>Autre</option>
-              </select>
-            </label>
-          </fieldset>
-
-          <fieldset class="part">
-            <legend><b>4</b> Budget & réception</legend>
-            <div class="row">
-              <label class="fld"><span>Budget souhaité</span>
-                <select name="budget">
-                  <option value="">Choisir…</option>
-                  <option>Moins de 30 CHF</option><option>30 à 60 CHF</option><option>60 à 120 CHF</option><option>Plus de 120 CHF</option><option>À discuter</option>
-                </select>
-              </label>
-              <label class="fld"><span>Date souhaitée de réception</span><input type="date" name="date"></label>
-            </div>
-            <div class="fld"><span>Livraison</span>
-              <div class="chips">
-                <label><input type="radio" name="livraison" value="Retrait en main propre" checked><span>Retrait en main propre</span></label>
-                <label><input type="radio" name="livraison" value="Envoi postal"><span>Envoi postal</span></label>
-              </div>
-            </div>
-            <label class="fld"><span>Autres envies, idées, inspirations</span><textarea name="envies" rows="3" placeholder="Une inspiration, une demande particulière…"></textarea></label>
-            <label class="optin"><input type="checkbox" name="nouveautes" value="oui"><span>Oui, je souhaite être informé(e) des nouvelles créations, nouveautés et offres spéciales.</span></label>
-          </fieldset>
-
-          <p class="small">Des photos, un logo ou une image à intégrer ? Envoyez-les directement dans la conversation WhatsApp.</p>
-          <p class="err" id="formError" role="alert"></p>
-          <button type="submit" class="btn btn--wa btn--lg btn--full">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-            Envoyer ma demande sur WhatsApp
-          </button>
-          <p class="hand form__thanks">Vos envies sont notre inspiration !</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="sec" id="faq">
-      <div class="wrap wrap--narrow">
-        <div class="head">
-          <p class="hand hand--pink">Questions fréquentes</p>
-          <h2>On vous répond.</h2>
-        </div>
-        <div class="faq" id="faqList"></div>
-      </div>
-    </section>
-
     <!-- ===== CONTACT ===== -->
     <section class="sec sec--teal" id="contact">
       <div class="wrap contact">
@@ -455,13 +170,14 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <a href="#accueil" class="brand"><span class="brand__badge"><img src="assets/logo.webp" alt="Duo Design" width="40" height="40" loading="lazy"></span><span class="brand__name">Duo Design</span></a>
+      <a href="index.html" class="brand"><span class="brand__badge"><img src="assets/logo.webp" alt="Duo Design" width="40" height="40" loading="lazy"></span><span class="brand__name">Duo Design</span></a>
       <nav class="foot__nav" aria-label="Liens du pied de page">
-        <a href="#essayer">Essayer</a><a href="#creations">Réalisations</a><a href="#entreprises">Entreprises</a><a href="#offres">Offres</a><a href="#paiement">Paiement</a><a href="#devis">Devis</a><a href="cgv.html">CGV</a><a href="#" id="openLegal">Mentions légales</a>
+        <a href="index.html">Accueil</a><a href="essayer.html">Essayer</a><a href="techniques.html">Techniques</a><a href="realisations.html">Réalisations</a><a href="entreprises.html">Entreprises</a><a href="offres.html">Offres</a><a href="paiement.html">Paiement</a><a href="faq.html">FAQ</a><a href="devis.html">Devis</a><a href="cgv.html">CGV</a><a href="#" id="openLegal">Mentions légales</a>
       </nav>
       <p>© <span id="year"></span> Duo Design · Aigle, Suisse</p>
     </div>
@@ -470,17 +186,6 @@
   <a href="#" class="wa-float" data-wa aria-label="Nous écrire sur WhatsApp">
     <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
-
-  <dialog class="lb" id="lightbox" aria-label="Photo agrandie">
-    <button class="lb__x" id="lbClose" aria-label="Fermer">×</button>
-    <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Photo précédente">‹</button>
-    <img id="lbImg" src="" alt="">
-    <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Photo suivante">›</button>
-    <div class="lb__bar">
-      <div><b id="lbTitre"></b><small id="lbCat"></small></div>
-      <button class="btn btn--pink" id="lbOrder">Je veux le même</button>
-    </div>
-  </dialog>
 
   <dialog class="modal" id="legal">
     <button class="modal__x" id="closeLegal" aria-label="Fermer">×</button>

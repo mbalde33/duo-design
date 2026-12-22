@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos réalisations – Duo Design, Aigle</title>
+  <meta name="description" content="Galerie des créations Duo Design : textiles, gravures, mugs, cadeaux et objets personnalisés.">
+  <meta name="theme-color" content="#945f40">
+  <meta property="og:title" content="Duo Design – La personnalisation qui fait la différence">
+  <meta property="og:description" content="Gravure laser, impression DTF et sublimation à Aigle (Suisse). Cadeaux uniques, entreprises et événements.">
+  <meta property="og:image" content="assets/logo.webp">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Great+Vibes&family=Caveat:wght@700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="top" id="top">
+    <div class="wrap top__in">
+      <a href="index.html" class="brand" aria-label="Duo Design – accueil">
+        <span class="brand__badge"><img src="assets/logo.webp" alt="Logo Duo Design" width="52" height="52"></span>
+        <span class="brand__name">Duo Design</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="essayer.html">Essayer</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="realisations.html">Réalisations</a>
+        <a href="entreprises.html">Entreprises</a>
+        <a href="offres.html">Offres</a>
+        <a href="paiement.html">Paiement</a>
+        <a href="faq.html">FAQ</a>
+        <a href="devis.html" class="btn btn--ink">Devis gratuit</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== CRÉATIONS ===== -->
+    <section class="sec sec--sun" id="creations">
+      <div class="wrap">
+        <div class="head">
+          <p class="hand hand--ink">Nos réalisations</p>
+          <h2>Ce que l'on crée pour vous.</h2>
+          <p>Choisissez une catégorie, touchez une photo pour l'agrandir, puis demandez la même en un clic.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrer les réalisations"></div>
+        <div class="gal" id="grid"></div>
+        <div class="gal__more"><button type="button" class="btn btn--line btn--lg" id="more">Voir plus</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a href="index.html" class="brand"><span class="brand__badge"><img src="assets/logo.webp" alt="Duo Design" width="40" height="40" loading="lazy"></span><span class="brand__name">Duo Design</span></a>
+      <nav class="foot__nav" aria-label="Liens du pied de page">
+        <a href="index.html">Accueil</a><a href="essayer.html">Essayer</a><a href="techniques.html">Techniques</a><a href="realisations.html">Réalisations</a><a href="entreprises.html">Entreprises</a><a href="offres.html">Offres</a><a href="paiement.html">Paiement</a><a href="faq.html">FAQ</a><a href="devis.html">Devis</a><a href="cgv.html">CGV</a><a href="#" id="openLegal">Mentions légales</a>
+      </nav>
+      <p>© <span id="year"></span> Duo Design · Aigle, Suisse</p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float" data-wa aria-label="Nous écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <dialog class="lb" id="lightbox" aria-label="Photo agrandie">
+    <button class="lb__x" id="lbClose" aria-label="Fermer">×</button>
+    <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Photo suivante">›</button>
+    <div class="lb__bar">
+      <div><b id="lbTitre"></b><small id="lbCat"></small></div>
+      <button class="btn btn--pink" id="lbOrder">Je veux le même</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="legal">
+    <button class="modal__x" id="closeLegal" aria-label="Fermer">×</button>
+    <h2>Mentions légales</h2>
+    <p><b>Duo Design</b>, atelier de personnalisation, Aigle, canton de Vaud (Suisse).<br>Adresse postale : à compléter<br><span data-legal></span><br><span data-email-text></span></p>
+    <p><b>Hébergement :</b> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+    <p><b>Données personnelles :</b> ce site n'enregistre aucune donnée. Les informations du formulaire sont transmises uniquement par WhatsApp ou e-mail, à votre initiative, pour répondre à votre demande. Duo Design ne vend pas les données de ses clients.</p>
+    <p><a href="cgv.html"><b>Conditions générales de vente</b></a></p>
+    <p><b>Visuels :</b> images et aperçus d'illustration. Le rendu réel peut légèrement varier selon le support.</p>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

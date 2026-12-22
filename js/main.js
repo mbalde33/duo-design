@@ -440,7 +440,6 @@ function galerie() {
     plus.hidden = liste.length <= montres;
     plus.textContent = `Voir plus de réalisations (${liste.length - montres})`;
   };
-  $("#produits").innerHTML = [...new Set(PHOTOS.map(p => p.p).concat(Object.values(OBJETS).map(o => o.nom)))].map(n => `<option value="${esc(n)}">`).join("");
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     $$("#filters button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
@@ -482,7 +481,6 @@ function occasions() {
   $("#occGrid").addEventListener("click", e => {
     const b = e.target.closest("button"); if (b) preremplir("", b.dataset.occ);
   });
-  $$("[data-preset]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); preremplir(a.dataset.preset, a.dataset.occasion); }));
 }
 
 function choix() {
@@ -501,8 +499,14 @@ function faq() {
 }
 
 /* ---------- Formulaire de devis ---------- */
-function preremplir(produit, occasion, idee, technique) {
+function preremplir(produit, occasion, idee, technique, quantite) {
   const f = $("#devisForm");
+  if (!f) {
+    try { sessionStorage.setItem("devisPre", JSON.stringify([produit, occasion, idee, technique, quantite])); } catch (e) {}
+    location.href = "devis.html";
+    return;
+  }
+  if (quantite) f.quantite.value = quantite;
   if (produit) f.produit.value = produit;
   if (occasion) f.occasion.value = occasion;
   if (idee) f.message.value = idee;
@@ -547,6 +551,8 @@ function message(f) {
 
 function formulaire() {
   const f = $("#devisForm");
+  const dl = $("#produits");
+  if (dl) dl.innerHTML = [...new Set(PHOTOS.map(p => p.p).concat(Object.values(OBJETS).map(o => o.nom)))].map(n => `<option value="${esc(n)}">`).join("");
   const t = new Date();
   f.date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
   f.addEventListener("input", e => { if (e.target.value.trim()) e.target.classList.remove("bad"); });
@@ -870,9 +876,7 @@ function initCreer() {
       produit = "T-shirt personnalisé";
       idee = [`T-shirt couleur ${cr.couleur}, taille ${cr.taille}`, desc("Devant", cr.d.devant), desc("Dos", cr.d.dos)].filter(Boolean).join(". ");
     }
-    const f = $("#devisForm");
-    f.quantite.value = qte;
-    preremplir(produit, "", idee + ". (Créé avec l'atelier 3D du site)", cr.prod === "mug" ? "Sublimation" : "Impression DTF");
+    preremplir(produit, "", idee + ". (Créé avec l'atelier 3D du site)", cr.prod === "mug" ? "Sublimation" : "Impression DTF", qte);
   });
 
   crMaj();
@@ -911,25 +915,43 @@ function compteurs() {
   els.forEach(el => obs.observe(el));
 }
 
+/* ---------- Pages : onglet actif et devis reçu d'une autre page ---------- */
+function pageActive() {
+  const ici = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  $$(".nav a, .foot__nav a").forEach(a => {
+    const cible = (a.getAttribute("href") || "").split("#")[0].replace(/\.html$/, "");
+    if (cible && cible === ici && !a.classList.contains("btn")) a.setAttribute("aria-current", "page");
+  });
+}
+function devisRecu() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem("devisPre") || "null"); sessionStorage.removeItem("devisPre"); } catch (e) {}
+  if (d) setTimeout(() => preremplir(...d), 150);
+}
+
 /* ---------- Démarrage ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  coordonnees();
-  menu();
-  bandeau();
-  techniques();
-  galerie();
-  occasions();
-  faq();
-  choix();
-  remises();
-  initEssai();
-  initCreer();
-  accueil();
-  compteurs();
-  formulaire();
-  mentions();
-  apparitions();
-  ajuster();
+  const si = (sel, fn) => { if (!sel || $(sel)) { try { fn(); } catch (e) { console.error(e); } } };
+  si(null, coordonnees);
+  si("#nav", menu);
+  si(null, pageActive);
+  si("#bandTrack", bandeau);
+  si("#techGrid", techniques);
+  si("#grid", galerie);
+  si("#occGrid", occasions);
+  si("[data-preset]", () => $$("[data-preset]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); preremplir(a.dataset.preset, a.dataset.occasion); })));
+  si("#faqList", faq);
+  si("[data-chips]", choix);
+  si("#dealsGrid", remises);
+  si("#pickProduct", initEssai);
+  si("#cr3d", initCreer);
+  si("#floatMug", accueil);
+  si(null, compteurs);
+  si("#devisForm", formulaire);
+  si("#devisForm", devisRecu);
+  si("#legal", mentions);
+  si(null, apparitions);
+  si(null, () => ajuster());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster());
 });
 }
